@@ -1,4 +1,5 @@
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { origin, preview } from './src/config.mjs';
 import { footer, header } from './src/layout.mjs';
 import { news } from './src/news.mjs';
@@ -6,6 +7,9 @@ import * as P from './src/pages.mjs';
 
 const PER = 9; // 消息列表每页几条
 const co = 'colsum株式会社';
+// 文件内容变了，网址后面的版本号就变，浏览器不会用到旧文件
+const ver = (f) => `/assets/${f}?v=${createHash('sha1').update(readFileSync(`public/assets/${f}`)).digest('hex').slice(0, 8)}`;
+const file = { boot: ver('boot.js'), css: ver('style.css'), js: ver('site.js') };
 const pages = [
   ['/', P.home(), `${co}｜日本代购转运与就医咨询`, 'colsum株式会社在日本经营，用中文服务中国客户：日本商品代购与转运（JapanHub），日本就医咨询（MEDIJAPAN）。'],
   ['/about', P.about(), `关于我们｜${co}`, 'colsum株式会社的公司理念、代表的话和公司概要。'],
@@ -39,9 +43,9 @@ ${preview || url === '/404' ? '<meta name="robots" content="noindex, nofollow">'
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${url === '/' ? '<link rel="preload" as="image" href="/assets/img/sea-phone.webp" media="(max-width:760px)">\n<link rel="preload" as="image" href="/assets/img/sea.webp" media="(min-width:761px)">\n' : ''}<link rel="preload" href="/assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/zh-700.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/boot.js"></script>
-<link rel="stylesheet" href="/assets/style.css">
-<script src="/assets/site.js" defer></script>
+<script src="${file.boot}"></script>
+<link rel="stylesheet" href="${file.css}">
+<script src="${file.js}" defer></script>
 </head>
 <body>
 ${header(url)}
@@ -52,9 +56,9 @@ ${footer()}
 </body>
 </html>
 `;
-  const file = `dist${url === '/' ? '/index' : url}.html`;
-  mkdirSync(file.slice(0, file.lastIndexOf('/')), { recursive: true });
-  writeFileSync(file, html);
+  const out = `dist${url === '/' ? '/index' : url}.html`;
+  mkdirSync(out.slice(0, out.lastIndexOf('/')), { recursive: true });
+  writeFileSync(out, html);
 }
 writeFileSync('dist/robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 if (!preview) writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(([u]) => u !== '/404').map(([u]) => `<url><loc>${origin}${u}</loc></url>`).join('')}</urlset>\n`);
