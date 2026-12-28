@@ -13,9 +13,12 @@ const logo = `<a class="logo" href="/" aria-label="colsum株式会社 首页">${
 export const head = (en, zh) => `<div class="tt"><h2 lang="en">${en}</h2><p>${zh}</p></div>`;
 
 // 每个内页顶部的标题栏
-export const titleBar = (en, zh, cls = '', parent) => `<section class="tb ${cls}">${parent ? `<p class="crumb"><a href="${parent[0]}">${parent[1]}</a><span>${en}</span></p>` : ''}<h1><span class="en" lang="en">${en}</span><small>${zh}</small></h1></section>`;
+export const titleBar = (en, zh, cls = '') => `<section class="tb ${cls}"><h1><span class="en" lang="en">${en}</span><small>${zh}</small></h1></section>`;
 
-export function header(path) {
+// 位置提示：除首页外每页都有，固定在导航下面。trail 例：[['/business', '公司业务'], [null, 'JapanHub']]
+const crumb = (trail) => (trail ? `<nav class="crumb" aria-label="当前位置"><ol><li><a href="/">首页</a></li>${trail.map(([to, label]) => (to ? `<li><a href="${to}">${label}</a></li>` : `<li aria-current="page">${label}</li>`)).join('')}</ol></nav>` : '');
+
+export function header(path, trail) {
   const at = (p) => (path === p || (p !== '/' && path.startsWith(p + '/')) ? ` aria-current="${path === p ? 'page' : 'true'}"` : '');
   return `<a class="skip" href="#main">跳到正文</a>
 <header id="head">${logo}
@@ -26,7 +29,7 @@ export function header(path) {
 <div class="sub"><a href="/business"${at('/business')}>公司业务</a><div class="dd"><a class="c-hub" href="/business/japanhub"${at('/business/japanhub')}><b>JapanHub</b><small>日本代购与转运</small></a><a class="c-med" href="/business/medijapan"${at('/business/medijapan')}><b>MEDIJAPAN</b><small>日本就医咨询</small></a></div></div>
 <a href="/news"${at('/news')}>最新消息</a>
 <a class="nc" href="/contact"${at('/contact')}>联系我们</a>
-</nav></header>`;
+</nav>${crumb(trail)}</header>`;
 }
 
 // 每页最后统一的“联系我们”

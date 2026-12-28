@@ -12,21 +12,21 @@ const ver = (f) => `/assets/${f}?v=${createHash('sha1').update(readFileSync(`pub
 const file = { boot: ver('boot.js'), css: ver('style.css'), js: ver('site.js') };
 const pages = [
   ['/', P.home(), `${co}｜日本代购转运与就医咨询`, 'colsum株式会社在日本经营，用中文服务中国客户：日本商品代购与转运（JapanHub），日本就医咨询（MEDIJAPAN）。'],
-  ['/about', P.about(), `关于我们｜${co}`, 'colsum株式会社的公司理念、代表的话和公司概要。'],
-  ['/business', P.business(), `公司业务｜${co}`, 'colsum 的两项业务：JapanHub 日本代购与转运，MEDIJAPAN 日本就医咨询。'],
-  ['/business/japanhub', P.japanhub(), `JapanHub 日本代购与转运｜${co}`, '自营商店、委托代购与合箱转运。了解办理步骤、主要收费和常见问题。'],
-  ['/business/medijapan', P.medijapan(), `MEDIJAPAN 日本就医咨询｜${co}`, '精密体检、癌症筛查与第二诊疗的咨询和协调。了解就医步骤和各自负责的范围。'],
-  ['/contact', P.contact(), `联系我们｜${co}`, '电话、邮箱、微信和在线留言，中文、日文均可。'],
-  ['/privacy', P.privacy(), `隐私政策｜${co}`, 'colsum株式会社公司网站的隐私政策。'],
-  ['/404', P.notFound(), `找不到页面｜${co}`, '找不到这个页面。'],
+  ['/about', P.about(), `关于我们｜${co}`, 'colsum株式会社的公司理念、代表的话和公司概要。', [[null, '关于我们']]],
+  ['/business', P.business(), `公司业务｜${co}`, 'colsum 的两项业务：JapanHub 日本代购与转运，MEDIJAPAN 日本就医咨询。', [[null, '公司业务']]],
+  ['/business/japanhub', P.japanhub(), `JapanHub 日本代购与转运｜${co}`, '自营商店、委托代购与合箱转运。了解办理步骤、主要收费和常见问题。', [['/business', '公司业务'], [null, 'JapanHub']]],
+  ['/business/medijapan', P.medijapan(), `MEDIJAPAN 日本就医咨询｜${co}`, '精密体检、癌症筛查与第二诊疗的咨询和协调。了解就医步骤和各自负责的范围。', [['/business', '公司业务'], [null, 'MEDIJAPAN']]],
+  ['/contact', P.contact(), `联系我们｜${co}`, '电话、邮箱、微信和在线留言，中文、日文均可。', [[null, '联系我们']]],
+  ['/privacy', P.privacy(), `隐私政策｜${co}`, 'colsum株式会社公司网站的隐私政策。', [[null, '隐私政策']]],
+  ['/404', P.notFound(), `找不到页面｜${co}`, '找不到这个页面。', [[null, '找不到页面']]],
 ];
 const total = Math.max(1, Math.ceil(news.length / PER));
-for (let i = 1; i <= total; i++) pages.push([i === 1 ? '/news' : `/news/page-${i}`, P.newsList(i, total, news.slice((i - 1) * PER, i * PER)), `最新消息｜${co}`, 'colsum株式会社的公告、服务与运费消息。']);
-news.forEach((n, i) => pages.push([`/news/${n.slug}`, P.article(n, i), `${n.title}｜${co}`, n.body[0]]));
+for (let i = 1; i <= total; i++) pages.push([i === 1 ? '/news' : `/news/page-${i}`, P.newsList(i, total, news.slice((i - 1) * PER, i * PER)), `最新消息｜${co}`, 'colsum株式会社的公告、服务与运费消息。', i === 1 ? [[null, '最新消息']] : [['/news', '最新消息'], [null, `第 ${i} 页`]]]);
+news.forEach((n, i) => pages.push([`/news/${n.slug}`, P.article(n, i), `${n.title}｜${co}`, n.body[0], [['/news', '最新消息'], [null, n.title]]]));
 
 rmSync('dist', { recursive: true, force: true });
 cpSync('public', 'dist', { recursive: true });
-for (const [url, body, title, desc] of pages) {
+for (const [url, body, title, desc, trail] of pages) {
   const html = `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -48,7 +48,7 @@ ${url === '/' ? '<link rel="preload" as="image" href="/assets/img/sea-phone.webp
 <script src="${file.js}" defer></script>
 </head>
 <body>
-${header(url)}
+${header(url, trail)}
 <main id="main">
 ${body}
 </main>

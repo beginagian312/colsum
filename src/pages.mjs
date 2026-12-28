@@ -73,7 +73,7 @@ ${svc(2, 'c-med', 'MEDIJAPAN', '日本就医咨询', 'desk.webp', ['精密体检
 ${contactBand()}`;
 
 /* ---------- JapanHub ---------- */
-export const japanhub = () => `${titleBar('JapanHub', '日本代购与转运', 'c-hub', ['/business', '公司业务'])}
+export const japanhub = () => `${titleBar('JapanHub', '日本代购与转运', 'c-hub')}
 <section class="lead wrap"><h2 class="zh">日本好物，安心抵达</h2><p>报价、付款、入库照片与物流单号，每一步都清楚可见，用手机就能办理。</p></section>
 <section class="hub in">${head('SERVICE', '三项服务')}<ul class="cards wrap">${[['skin2.webp', '自营商店', '精选日本商品，直接下单，免收手续费。'], ['pot2.webp', '委托代购', '一个链接、一张图片或一个型号，由我们报价并购买。'], ['ware2.webp', '合箱转运', '自行购买的商品集于日本仓库，合为一箱，寄往中国。']].map(([f, h, p]) => `<li><figure>${img(f)}</figure><div class="x"><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ul>
 <div class="track" id="track"><div class="stage wrap"><div class="dev"><div class="phone" id="phone"><div class="screen" id="screen"><img src="/assets/img/app-home.webp" width="479" height="992" alt="JapanHub 首页画面"><img src="/assets/img/app-freight.webp" width="479" height="992" alt="JapanHub 运费试算画面"><span class="lens" id="lens"></span></div></div></div><div>${steps([['提出需求', '发来链接、图片或型号，询价免费。'], ['确认报价', '商品价、手续费与日本国内运费一并列明，确认后付款。'], ['入库保管', '商品抵达日本仓库，可拍照查看，也可等候凑齐合箱。'], ['寄往中国', '国际运费按打包后的重量计算，付清后寄出。']])}</div></div></div></section>
@@ -94,7 +94,7 @@ const paper = [
   ['日程安排', [['医院答复', '确认可以接待'], ['来日时间', '已排定']]],
   ['就诊当日', [['现场', '中文陪同'], ['就诊之后', '协助看懂报告']]],
 ];
-export const medijapan = () => `${titleBar('MEDIJAPAN', '日本就医咨询', 'c-med', ['/business', '公司业务'])}
+export const medijapan = () => `${titleBar('MEDIJAPAN', '日本就医咨询', 'c-med')}
 <section class="lead wrap"><h2 class="zh">为健康，多一种选择</h2><p>去哪家医院、准备什么资料、大概多少费用，出发之前一一理清。</p></section>
 <section class="med"><div class="band rv" data-in>${cur('desk.webp', '窗边的诊疗咨询室示意图')}</div><div class="sheet"><h2 class="zh">咨询范围</h2><ul>${[['精密体检', '依年龄与关注部位，选择合适的体检项目。'], ['癌症筛查', '结合家族史与身体状况，了解可行的检查。'], ['第二诊疗', '已有诊断时，请日本专科医生审阅资料，听取另一种意见。']].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>
 <div class="track" id="track2"><div class="stage st2 wrap"><div class="dev"><div class="paper" id="paper"><p><b>就医资料</b><small>示例</small></p><ol>${paper.map(([h, r], i) => `<li${i ? '' : ' class="on"'}><h4><span class="en">0${i + 1}</span>${h}<i></i></h4><div><dl>${r.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></li>`).join('')}</ol></div></div><div>${steps([['说明情况', '想做的检查，或目前的病情；已有报告，一并发来。'], ['方案与费用', '整理可选的医院、流程与预计费用，供您比较。'], ['医院与日程', '医院确认可以接待之后，再安排来日行程。'], ['来日就诊', '可安排中文陪同，就诊之后协助您看懂报告。']])}</div></div></div></section>
@@ -115,8 +115,7 @@ ${contactBand()}`;
 
 export const article = (n, i) => {
   const near = (x, label) => (x ? `<a href="/news/${x.slug}"><small>${label}</small>${x.title}</a>` : '<span></span>');
-  return `<section class="tb sl"><p class="crumb"><a href="/news">最新消息</a><span>${n.tag}</span></p></section>
-<article class="art"><figure data-in>${cur(n.image, '')}</figure><div class="ab"><p class="dt"><time datetime="${n.date.replaceAll('.', '-')}">${n.date}</time><span>${n.tag}</span></p><h1>${n.title}</h1>${n.body.map((p) => `<p>${p}</p>`).join('')}${n.link ? `<p><a class="btn" href="${n.link[0]}">${n.link[1]}</a></p>` : ''}</div>
+  return `<article class="art"><figure data-in>${cur(n.image, '')}</figure><div class="ab"><p class="dt"><time datetime="${n.date.replaceAll('.', '-')}">${n.date}</time><span>${n.tag}</span></p><h1>${n.title}</h1>${n.body.map((p) => `<p>${p}</p>`).join('')}${n.link ? `<p><a class="btn" href="${n.link[0]}">${n.link[1]}</a></p>` : ''}</div>
 <nav class="pn" aria-label="前后消息">${near(news[i + 1], '上一条')}${near(news[i - 1], '下一条')}</nav><p class="mid"><a class="btn" href="/news">返回消息列表</a></p></article>
 ${contactBand()}`;
 };
