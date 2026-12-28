@@ -1,0 +1,6 @@
+@font-face { font-family: 'colsum sans'; font-weight: 400; font-display: swap; src: url(/assets/fonts/ja-sans-400.woff2) format('woff2'); }
+@font-face { font-family: 'colsum sans'; font-weight: 700; font-display: swap; src: url(/assets/fonts/ja-sans-700.woff2) format('woff2'); }
+@font-face { font-family: 'colsum sans'; font-weight: 900; font-display: swap; src: url(/assets/fonts/ja-sans-900.woff2) format('woff2'); }
+@font-face { font-family: 'colsum serif'; font-weight: 400; font-display: swap; src: url(/assets/fonts/ja-serif-400.woff2) format('woff2'); }
+@font-face { font-family: 'colsum serif'; font-weight: 700; font-display: swap; src: url(/assets/fonts/ja-serif-700.woff2) format('woff2'); }
+:root { --sans: 'colsum sans', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif; --serif: 'colsum serif', 'Hiragino Mincho ProN', 'Yu Mincho', serif; }
