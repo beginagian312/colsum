@@ -16,7 +16,7 @@ const setMenu = (o) => { head.classList.toggle('open', o); menu.setAttribute('ar
 menu.onclick = () => setMenu(!head.classList.contains('open'));
 $('nav').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (head.classList.contains('open')) { setMenu(false); menu.focus(); } else if (document.activeElement.closest('.sub')) document.activeElement.blur(); });
-addEventListener('resize', () => { if (innerWidth > 900) setMenu(false); });
+addEventListener('resize', () => { if (innerWidth > 1040) setMenu(false); });
 addEventListener('pageshow', () => setMenu(false));
 if (js) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });

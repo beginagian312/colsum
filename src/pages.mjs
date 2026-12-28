@@ -138,4 +138,4 @@ export const privacy = () => `${titleBar('PRIVACY', '隐私政策')}
   ['查看、更正与删除', '如需查看、更正或删除您的信息，请发邮件或打电话联系我们，确认是本人后办理。'],
 ].map(([h, p]) => `<h2 class="zh">${h}</h2><p>${p}</p>`).join('')}<h2 class="zh">联系窗口</h2><p>${company.name}<br>代表人 ${value(company.representative)}<br>地址 ${value(company.address)}<br>电话 ${company.phone}<br>邮箱 ${company.email}</p></section>`;
 
-export const notFound = () => `${titleBar('404', '找不到这个页面')}<section class="lead wrap"><p>页面可能已经移动，或网址有误。</p><p><a class="btn" href="/">回到首页</a></p></section>`;
+export const notFound = () => `${titleBar('404', '找不到这个页面')}<section class="lead wrap"><p>页面可能已经移动，或网址有误。</p><p lang="ja">お探しのページが見つかりません。</p><p><a class="btn" href="/">回到首页</a> <a class="btn" href="/ja" lang="ja">日本語ホーム</a></p></section>`;

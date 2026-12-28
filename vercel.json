@@ -37,17 +37,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/ja",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/ja/:path*",
-      "destination": "/",
-      "permanent": false
-    }
   ]
 }

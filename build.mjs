@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { origin, preview } from './src/config.mjs';
-import { footer, header } from './src/layout.mjs';
+import { footer, header, langSwitch } from './src/layout.mjs';
 import { news } from './src/news.mjs';
 import * as P from './src/pages.mjs';
+import { toJa } from './src/ja.mjs';
 
 const PER = 9; // 消息列表每页几条
 const co = 'colsum株式会社';
@@ -26,23 +27,29 @@ news.forEach((n, i) => pages.push([`/news/${n.slug}`, P.article(n, i), `${n.titl
 
 rmSync('dist', { recursive: true, force: true });
 cpSync('public', 'dist', { recursive: true });
-for (const [url, body, title, desc, trail] of pages) {
+const jaUrl = (u) => (u === '/' ? '/ja' : `/ja${u}`);
+const page = (lang, [url, body, title, desc, trail]) => {
+  const ja = lang === 'ja', self = ja ? jaUrl(url) : url, only = url === '/404'; // 404 只有一页，中文日文写在一起
   const html = `<!doctype html>
-<html lang="zh-CN">
+<html lang="${ja ? 'ja' : 'zh-CN'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${desc}">
-${preview || url === '/404' ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="canonical" href="${origin}${url}">`}
+${preview || only ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="canonical" href="${origin}${self}">
+<link rel="alternate" hreflang="zh-CN" href="${origin}${url}">
+<link rel="alternate" hreflang="ja" href="${origin}${jaUrl(url)}">
+<link rel="alternate" hreflang="x-default" href="${origin}${url}">`}
 <meta property="og:type" content="website">
+<meta property="og:locale" content="${ja ? 'ja_JP' : 'zh_CN'}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
-<meta property="og:image" content="${origin}/assets/img/og.jpg">
+<meta property="og:image" content="${origin}/assets/img/${ja ? 'og-ja' : 'og'}.jpg">
 <meta name="theme-color" content="#f4f4f4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${url === '/' ? '<link rel="preload" as="image" href="/assets/img/sea-phone.webp" media="(max-width:760px)">\n<link rel="preload" as="image" href="/assets/img/sea.webp" media="(min-width:761px)">\n' : ''}<link rel="preload" href="/assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/zh-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/${ja ? 'ja' : 'zh'}-700.woff2" as="font" type="font/woff2" crossorigin>
 <script src="${file.boot}"></script>
 <link rel="stylesheet" href="${file.css}">
 <script src="${file.js}" defer></script>
@@ -56,10 +63,11 @@ ${footer()}
 </body>
 </html>
 `;
-  const out = `dist${url === '/' ? '/index' : url}.html`;
+  const out = `dist${self === '/' ? '/index' : self}.html`;
   mkdirSync(out.slice(0, out.lastIndexOf('/')), { recursive: true });
-  writeFileSync(out, html);
-}
+  writeFileSync(out, (ja ? toJa(html, self) : html).replace('<!--lang-->', langSwitch(lang, only ? '/' : url, only ? '/ja' : jaUrl(url))));
+};
+for (const p of pages) { page('zh', p); if (p[0] !== '/404') page('ja', p); }
 writeFileSync('dist/robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
-if (!preview) writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(([u]) => u !== '/404').map(([u]) => `<url><loc>${origin}${u}</loc></url>`).join('')}</urlset>\n`);
-console.log(`built ${pages.length} pages`);
+if (!preview) writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(([u]) => u !== '/404').flatMap(([u]) => [u, jaUrl(u)]).map((u) => `<url><loc>${origin}${u}</loc></url>`).join('')}</urlset>\n`);
+console.log(`built ${pages.length * 2 - 1} pages`);
