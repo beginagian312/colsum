@@ -193,3 +193,4 @@ h1,h2,h3{text-wrap:balance}
 @media(max-width:370px){.phone{width:78vw;max-width:none}.fees .n{font-size:20px}:lang(ja) .steps h3{font-size:22px;line-height:1.45;margin:4px 0 6px}:lang(ja) .steps p{font-size:13px;line-height:1.7;letter-spacing:.02em}}
 .fees dd .nb{display:block}
 @media(max-width:760px){.about p,.lead p{text-wrap:balance}}
+.xt{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}form button:disabled{opacity:.55;cursor:progress}#ok.bad{color:var(--red)}

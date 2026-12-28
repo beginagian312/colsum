@@ -23,5 +23,5 @@ export const sites = {
 // 正式网址，用于分享卡片
 export const origin = 'https://colsum.com';
 
-// true = 测试版：不让搜索引擎收录，留言表不发送。正式上线前改成 false。
+// true = 测试版：不让搜索引擎收录。正式上线前改成 false。
 export const preview = true;

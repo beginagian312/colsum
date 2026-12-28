@@ -64,11 +64,26 @@ for(const box of document.querySelectorAll('.show')){
 }
 }
 
-// 留言表。测试版不发送，正式上线前在这里接上邮箱。
+// 留言表。由 api/contact.mjs 转发到公司邮箱。
 const form = $('form');
 if (form) {
   const ok = $('ok'), need = [['fr', 'er', form.dataset.reach], ['fm', 'em', form.dataset.msg]];
   const test = ([a, b, t], quiet) => { const bad = !$(a).value.trim(); if (!quiet || !bad) { $(a).setAttribute('aria-invalid', bad); $(b).textContent = bad ? t : ''; } return bad; };
   need.forEach((n) => $(n[0]).addEventListener('input', () => { ok.textContent = ''; test(n, true); }));
-  form.addEventListener('submit', (e) => { e.preventDefault(); ok.textContent = ''; const bad = need.filter((n) => test(n)); if (bad.length) { $(bad[0][0]).focus(); return; } ok.textContent = form.dataset.demo; });
+  form.addEventListener('submit', (e) => { e.preventDefault(); ok.textContent = ''; const bad = need.filter((n) => test(n)); if (bad.length) { $(bad[0][0]).focus(); return; } send(); });
+  const go = form.querySelector('button[type=submit]'), label = go.textContent;
+  const send = async () => {
+    if (go.disabled) return;
+    go.disabled = true; go.textContent = form.dataset.busy;
+    let result = 'fail';
+    try {
+      const body = { ...Object.fromEntries(new FormData(form)), lang: document.documentElement.lang, spent: Math.round(performance.now()) };
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      result = (await r.json()).result;
+    } catch { /* 断网等情况，按没有发送成功处理 */ }
+    if (result === 'sent') form.reset(); // 只有真的发出去才清空，失败时客户写的内容还在
+    ok.textContent = result === 'sent' ? form.dataset.sent : result === 'off' ? form.dataset.demo : form.dataset.fail;
+    ok.classList.toggle('bad', result !== 'sent');
+    go.disabled = false; go.textContent = label;
+  };
 }

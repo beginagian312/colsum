@@ -123,9 +123,10 @@ ${contactBand()}`;
 /* ---------- 联系我们 ---------- */
 export const contact = () => `${titleBar('CONTACT', '联系我们')}
 <section class="ct"><div class="ctx wrap"><p>${nb('商品、包裹、就医或合作，', '都可以联系我们。')}<br>${nb('中文、日文均可。', company.hours)}</p><a class="tel en" href="tel:${company.phone.replaceAll('-', '')}">TEL ${company.phone}</a><div class="cw"><a href="mailto:${company.email}"><small>邮箱</small><b class="en">${company.email}</b></a><div><small>微信</small>${photos.wechat ? img(photos.wechat, '微信二维码') : '<b>二维码待补</b>'}</div></div></div>
-<form id="form" novalidate data-reach="请填写微信、手机或邮箱，方便我们回复您。" data-msg="请写下想咨询的内容。" data-demo="这是测试网站，留言没有发送。需要联系时，请发邮件到 ${company.email}。"><h2 class="zh">在线留言</h2><fieldset><legend>咨询内容</legend><div class="rad"><label><input type="radio" name="topic" value="japanhub" checked><span>商品与包裹</span></label><label><input type="radio" name="topic" value="medical"><span>日本就医</span></label><label><input type="radio" name="topic" value="other"><span>合作与其他</span></label></div></fieldset>
+<form id="form" method="post" action="/api/contact" novalidate data-busy="发送中" data-sent="留言已发送。我们会在营业时间内回复您。" data-fail="没有发送成功，请稍后再试，或直接打电话、发邮件联系我们。" data-reach="请填写微信、手机或邮箱，方便我们回复您。" data-msg="请写下想咨询的内容。" data-demo="这是测试网站，留言没有发送。需要联系时，请发邮件到 ${company.email}。"><h2 class="zh">在线留言</h2><fieldset><legend>咨询内容</legend><div class="rad"><label><input type="radio" name="topic" value="japanhub" checked><span>商品与包裹</span></label><label><input type="radio" name="topic" value="medical"><span>日本就医</span></label><label><input type="radio" name="topic" value="other"><span>合作与其他</span></label></div></fieldset>
 <div class="two"><p><label for="fn">称呼</label><input id="fn" name="name" autocomplete="name" maxlength="80"></p><p><label for="fr">微信、手机或邮箱<i>必填</i></label><input id="fr" name="reach" required maxlength="120" aria-describedby="er"><small id="er" aria-live="polite"></small></p></div>
 <p><label for="fm">留言<i>必填</i></label><textarea id="fm" name="message" rows="6" required maxlength="2000" aria-describedby="em"></textarea><small id="em" aria-live="polite"></small></p>
+<p class="xt" aria-hidden="true"><input name="extra" tabindex="-1" autocomplete="off"></p>
 <div class="snd"><button class="btn" type="submit">发送留言</button><span>您填写的内容，只用于回复您。<a href="/privacy">隐私政策</a></span></div><p id="ok" role="status"></p></form></section>`;
 
 /* ---------- 隐私政策、找不到页面 ---------- */
@@ -133,6 +134,7 @@ export const privacy = () => `${titleBar('PRIVACY', '隐私政策')}
 <section class="doc"><p>colsum株式会社重视您的个人信息。本页说明您在公司网站留下的信息如何使用。JapanHub 与 MEDIJAPAN 的隐私政策，请查看各自的网站。</p>${[
   ['收集的信息', '您在留言表中填写的称呼、联系方式和咨询内容。'],
   ['使用目的', '只用于回复您的咨询，以及办理您委托的事项。'],
+  ['处理留言的服务', '留言通过网站托管服务和邮件发送服务送达我们的邮箱，这些服务的服务器可能位于日本以外。'],
   ['向第三方提供', '未经您同意，不会提供给第三方，法律要求的情况除外。涉及就医时，需要把资料交给医院之前，会先征得您的同意。'],
   ['请不要填写的内容', '首次留言时，请不要填写身份证号、银行卡号和密码。病历等详细资料，请等我们回复后，再按说明提供。'],
   ['查看、更正与删除', '如需查看、更正或删除您的信息，请发邮件或打电话联系我们，确认是本人后办理。'],
