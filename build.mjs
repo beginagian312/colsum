@@ -1,67 +1,61 @@
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { origin, preview } from './src/config.mjs';
-import { footer, header, helpers, homePage, privacyPage } from './src/page.mjs';
+import { footer, header } from './src/layout.mjs';
+import { news } from './src/news.mjs';
+import * as P from './src/pages.mjs';
 
-const ja = JSON.parse(readFileSync('src/ja.json', 'utf8'));
-const missing = new Set();
-const translate = {
-  zh: (s) => s,
-  ja: (s) => {
-    if (s in ja) return ja[s];
-    if (/[\u3400-\u9fff]/.test(s)) missing.add(s);
-    return s;
-  },
-};
-const htmlLang = { zh: 'zh-CN', ja: 'ja' };
+const PER = 9; // 消息列表每页几条
+const co = 'colsum株式会社';
 const pages = [
-  { path: '', body: homePage, title: 'colsum株式会社｜日本代买转运和就医咨询', desc: 'colsum株式会社在日本经营，用中文服务中国客户：日本商品代买和转运（JapanHub），日本就医咨询（MEDIJAPAN）。' },
-  { path: 'privacy', body: privacyPage, title: '隐私政策｜colsum株式会社', desc: 'colsum株式会社公司主页的隐私政策。' },
+  ['/', P.home(), `${co}｜日本代购转运与就医咨询`, 'colsum株式会社在日本经营，用中文服务中国客户：日本商品代购与转运（JapanHub），日本就医咨询（MEDIJAPAN）。'],
+  ['/about', P.about(), `关于我们｜${co}`, 'colsum株式会社的公司理念、代表的话和公司概要。'],
+  ['/business', P.business(), `公司业务｜${co}`, 'colsum 的两项业务：JapanHub 日本代购与转运，MEDIJAPAN 日本就医咨询。'],
+  ['/business/japanhub', P.japanhub(), `JapanHub 日本代购与转运｜${co}`, '自营商店、委托代购与合箱转运。了解办理步骤、主要收费和常见问题。'],
+  ['/business/medijapan', P.medijapan(), `MEDIJAPAN 日本就医咨询｜${co}`, '精密体检、癌症筛查与第二诊疗的咨询和协调。了解就医步骤和各自负责的范围。'],
+  ['/contact', P.contact(), `联系我们｜${co}`, '电话、邮箱、微信和在线留言，中文、日文均可。'],
+  ['/privacy', P.privacy(), `隐私政策｜${co}`, 'colsum株式会社公司网站的隐私政策。'],
+  ['/404', P.notFound(), `找不到页面｜${co}`, '找不到这个页面。'],
 ];
-const urlOf = (lang, p) => '/' + [lang === 'ja' ? 'ja' : '', p].filter(Boolean).join('/');
+const total = Math.max(1, Math.ceil(news.length / PER));
+for (let i = 1; i <= total; i++) pages.push([i === 1 ? '/news' : `/news/page-${i}`, P.newsList(i, total, news.slice((i - 1) * PER, i * PER)), `最新消息｜${co}`, 'colsum株式会社的公告、服务与运费消息。']);
+news.forEach((n, i) => pages.push([`/news/${n.slug}`, P.article(n, i), `${n.title}｜${co}`, n.body[0]]));
 
 rmSync('dist', { recursive: true, force: true });
 cpSync('public', 'dist', { recursive: true });
-for (const p of pages) {
-  for (const lang of ['zh', 'ja']) {
-    const t = translate[lang];
-    const h = { ...helpers(lang, t), other: urlOf(lang === 'ja' ? 'zh' : 'ja', p.path) };
-    const url = urlOf(lang, p.path);
-    const html = `<!doctype html>
-<html lang="${htmlLang[lang]}">
+for (const [url, body, title, desc] of pages) {
+  const html = `<!doctype html>
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${t(p.title)}</title>
-<meta name="description" content="${t(p.desc)}">
-${preview ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="canonical" href="${origin}${url}">`}
-<link rel="alternate" hreflang="zh-CN" href="${origin}${urlOf('zh', p.path)}">
-<link rel="alternate" hreflang="ja" href="${origin}${urlOf('ja', p.path)}">
+<title>${title}</title>
+<meta name="description" content="${desc}">
+${preview || url === '/404' ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="canonical" href="${origin}${url}">`}
 <meta property="og:type" content="website">
-<meta property="og:title" content="${t(p.title)}">
-<meta property="og:description" content="${t(p.desc)}">
-<meta property="og:image" content="${origin}/assets/og.jpg">
-<meta name="theme-color" content="#0f2a43">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:image" content="${origin}/assets/img/og.jpg">
+<meta name="theme-color" content="#f4f4f4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/${lang}-serif-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts-${lang}.css">
+${url === '/' ? '<link rel="preload" as="image" href="/assets/img/sea-phone.webp" media="(max-width:760px)">\n<link rel="preload" as="image" href="/assets/img/sea.webp" media="(min-width:761px)">\n' : ''}<link rel="preload" href="/assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/zh-700.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/boot.js"></script>
 <link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
-${header(lang, t, h)}
-${p.body(lang, t)}
-${footer(lang, t, h)}
-<script src="/assets/site.js" defer></script>
+${header(url)}
+<main id="main">
+${body}
+</main>
+${footer()}
 </body>
 </html>
 `;
-    const file = `dist${url === '/' ? '/index' : url}.html`;
-    mkdirSync(file.slice(0, file.lastIndexOf('/')), { recursive: true });
-    writeFileSync(file, html);
-  }
+  const file = `dist${url === '/' ? '/index' : url}.html`;
+  mkdirSync(file.slice(0, file.lastIndexOf('/')), { recursive: true });
+  writeFileSync(file, html);
 }
-writeFileSync('dist/robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n');
-if (missing.size) {
-  console.error('缺少日文翻译：\n' + [...missing].join('\n'));
-  process.exit(1);
-}
-console.log('built');
+writeFileSync('dist/robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+if (!preview) writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(([u]) => u !== '/404').map(([u]) => `<url><loc>${origin}${u}</loc></url>`).join('')}</urlset>\n`);
+console.log(`built ${pages.length} pages`);

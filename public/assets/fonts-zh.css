@@ -1,6 +1,0 @@
-@font-face { font-family: 'colsum sans'; font-weight: 400; font-display: swap; src: url(/assets/fonts/zh-sans-400.woff2) format('woff2'); }
-@font-face { font-family: 'colsum sans'; font-weight: 700; font-display: swap; src: url(/assets/fonts/zh-sans-700.woff2) format('woff2'); }
-@font-face { font-family: 'colsum sans'; font-weight: 900; font-display: swap; src: url(/assets/fonts/zh-sans-900.woff2) format('woff2'); }
-@font-face { font-family: 'colsum serif'; font-weight: 400; font-display: swap; src: url(/assets/fonts/zh-serif-400.woff2) format('woff2'); }
-@font-face { font-family: 'colsum serif'; font-weight: 700; font-display: swap; src: url(/assets/fonts/zh-serif-700.woff2) format('woff2'); }
-:root { --sans: 'colsum sans', 'PingFang SC', 'Microsoft YaHei', sans-serif; --serif: 'colsum serif', 'Songti SC', SimSun, serif; }
