@@ -25,6 +25,7 @@ export function toJa(html, page) {
     .replace(/ (alt|aria-label|content|data-[a-z]+)="([^"]*)"/g, (_, k, v) => ` ${k}="${tr(v)}"`)
     .replace(/ href="\/(?!assets\/|favicon)([^"]*)"/g, (_, u) => ` href="/ja${u && !u.startsWith('#') ? '/' : ''}${u}"`)
     .replace(/<a ([^>]*)href="(https:[^"]+)"/g, '<a $1href="$2" hreflang="zh-CN"')
+    .replace(/(<a class="btn[^>]*hreflang="zh-CN"[^>]*>)([^<（]+)</g, '$1$2（中国語）<')
     // 两个业务网站只有中文，先告诉日文读者
     .replace(/(<div class="quick">.*?<\/div>)/g, '$1<p class="lk">リンク先は中国語のサイトです。</p>');
   if (miss.size) throw new Error(`${page} 还没有日文：\n${[...miss].join('\n')}`);

@@ -191,3 +191,4 @@ em{font-style:normal;color:#777c81}.pc{display:none}@media(min-width:900px){.pc{
 h1,h2,h3{text-wrap:balance}
 @media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:370px){.phone{width:78vw;max-width:none}.fees .n{font-size:20px}:lang(ja) .steps h3{font-size:22px;line-height:1.45;margin:4px 0 6px}:lang(ja) .steps p{font-size:13px;line-height:1.7;letter-spacing:.02em}}
+.fees dd .nb{display:block}
