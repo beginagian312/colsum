@@ -29,6 +29,8 @@ rmSync('dist', { recursive: true, force: true });
 cpSync('public', 'dist', { recursive: true });
 // 中文：每页开头居中的介绍，只在逗号、句号后换行，不从词中间断开
 const clauses = (html) => html.replace(/<section class="(?:about|lead) wrap">.*?<\/section>/gs, (sec) => sec.replace(/<p>([^<]*[，。][^<]*(?:<br[^>]*>[^<]*)*)<\/p>/g, (_, t) => `<p>${t.replace(/[^，。<>]+[，。]/g, '<span class="nb">$&</span>')}</p>`));
+// 去 JapanHub、MEDIJAPAN 的入口另开一页，公司网站留在原处
+const outside = (html) => html.replace(/<a (?=[^>]*href="https:\/\/(?:jiyun|yiliao)\.colsum\.com)/g, '<a target="_blank" rel="noopener" ');
 const jaUrl = (u) => (u === '/' ? '/ja' : `/ja${u}`);
 const page = (lang, [url, body, title, desc, trail]) => {
   const ja = lang === 'ja', self = ja ? jaUrl(url) : url, only = url === '/404'; // 404 只有一页，中文日文写在一起
@@ -67,7 +69,7 @@ ${footer()}
 `;
   const out = `dist${self === '/' ? '/index' : self}.html`;
   mkdirSync(out.slice(0, out.lastIndexOf('/')), { recursive: true });
-  writeFileSync(out, (ja ? toJa(html, self) : clauses(html)).replace('<!--lang-->', langSwitch(lang, only ? '/' : url, only ? '/ja' : jaUrl(url))));
+  writeFileSync(out, outside(ja ? toJa(html, self) : clauses(html)).replace('<!--lang-->', langSwitch(lang, only ? '/' : url, only ? '/ja' : jaUrl(url))));
 };
 for (const p of pages) { page('zh', p); if (p[0] !== '/404') page('ja', p); }
 writeFileSync('dist/robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
