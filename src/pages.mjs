@@ -5,8 +5,8 @@ import { J, M, MARK, contactBand, esc, head, img, titleBar } from './layout.mjs'
 const cur = (f, alt) => `<div class="cur">${img(f, alt)}</div>`;
 const nb = (...a) => a.map((x) => `<span class="nb">${x}</span>`).join('');
 const quick = (list) => `<div class="quick">${list.map(([u, t, d]) => `<a href="${u}"><b>${t}</b><small>${d}</small></a>`).join('')}</div>`;
-const quickHub = quick([[`${J}/zh-CN/buy`, '发链接询价', '看中的商品，发来链接或图片即可'], [`${J}/zh-CN/freight`, '试算运费', '输入重量，查看各种寄法的价格'], [`${J}/zh-CN/my-warehouse`, '我的包裹', '查看入库照片与物流单号']]);
-const quickMed = quick([[`${M}/contact`, '提交咨询', '留下微信、手机或邮箱中的一种'], [`${M}/apply`, '就医流程', '从咨询到就诊的每一步'], [`${M}/faq`, '常见问题', '费用、签证与所需资料']]);
+const quickHub = quick([[`${J}/zh-CN/buy`, '免费询价', '一个链接，或一张图片就够了'], [`${J}/zh-CN/freight`, '运费试算', '寄回家要多少钱，马上算出来'], [`${J}/zh-CN/fees`, '费用说明', '手续费 5%，每件 500–1,000 日元']]);
+const quickMed = quick([[`${M}/services`, '服务项目', '每一项查什么、适合谁'], [`${M}/apply`, '申请方法', '从咨询到就诊，一共六步'], [`${M}/contact`, '中文咨询', '无需完整病历，说个大概即可']]);
 const newsCards = (list) => `<ul class="cards nw wrap">${list.map((n) => `<li><a href="/news/${n.slug}"><figure>${img(n.image)}</figure><div class="x"><h3>${n.title}</h3><p><time datetime="${n.date.replaceAll('.', '-')}">${n.date}</time><span>${n.tag}</span></p></div></a></li>`).join('')}</ul>`;
 const faq = (cls, list) => `<section class="faq ${cls}">${head('FAQ', '常见问题')}<div class="one wrap">${list.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
 const steps = (list) => `<ol class="steps">${list.map(([h, p], i) => `<li${i ? '' : ' class="on"'}><span class="en">STEP 0${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol><div class="bar"><i></i></div>`;
@@ -17,12 +17,12 @@ const show = (id, cls, name, zh, items) => `<div class="show ${cls}" id="${id}" 
 export const home = () => `<section class="hero"><div class="blk"></div><div class="ph"><div class="cur"><picture><source media="(max-width:760px)" srcset="/assets/img/sea-phone.webp"><img src="/assets/img/sea.webp" alt="富士山前的海面，一艘货船驶过" fetchpriority="high"></picture></div></div><div class="big" aria-hidden="true">${MARK}<b class="en">colsum</b><small>株式会社</small></div><h1>以信为桥，连接日本与中国</h1></section>
 <section class="about wrap"><h2 class="zh">扎根日本，懂得中国</h2><p>colsum株式会社在日本经营，用中文服务中国客户。</p><p>无论选购日本商品，还是赴日就医，<br>语言、规则与沟通，都由我们承接。</p><p>价格与做法先行说明，您确认之后，我们再着手办理。</p><a class="btn" href="/about">关于我们</a></section>
 <section class="doors">${head('BUSINESS', '公司业务')}
-<article class="door c-hub"><div class="pic" data-in>${cur('parcel.webp', '窗边木桌上待寄出的包裹示意图')}</div><div class="card"><h3>JapanHub</h3><strong>日本代购与转运</strong><p>从询价、购买、入库，到合箱寄往中国，一站办理。</p><div class="bt2"><a class="btn go" href="${J}">进入 JapanHub</a><a class="btn" href="/business/japanhub">了解 JapanHub</a></div></div>${quickHub}</article>
-<article class="door rv c-med"><div class="pic" data-in>${cur('room.webp', '白色纱帘前的木长椅示意图')}</div><div class="card"><h3>MEDIJAPAN</h3><strong>日本就医咨询</strong><p>体检、癌症筛查与第二诊疗，从了解项目到整理资料。</p><div class="bt2"><a class="btn go" href="${M}">进入 MEDIJAPAN</a><a class="btn" href="/business/medijapan">了解 MEDIJAPAN</a></div></div>${quickMed}</article></section>
+<article class="door c-hub"><div class="pic" data-in>${cur('parcel.webp', '窗边木桌上待寄出的包裹示意图')}</div><div class="card"><h3>JapanHub</h3><strong>日本代购与转运</strong><p class="hook">看中了日本的哪一件？</p><p><span class="ln">发来链接或图片，我们买好，寄到中国。</span><span class="ln">满意报价再付款，没买到全额退回。</span></p><div class="bt2"><a class="btn go" href="${J}">进入 JapanHub</a><a class="btn" href="/business/japanhub">了解 JapanHub</a></div></div>${quickHub}</article>
+<article class="door rv c-med"><div class="pic" data-in>${cur('room.webp', '白色纱帘前的木长椅示意图')}</div><div class="card"><h3>MEDIJAPAN</h3><strong>日本就医咨询</strong><p class="hook">去日本体检，从哪里开始？</p><p><span class="ln">查什么、去哪家医院、准备哪些资料，</span><span class="ln">用中文为您逐项说明。</span></p><div class="bt2"><a class="btn go" href="${M}">进入 MEDIJAPAN</a><a class="btn" href="/business/medijapan">了解 MEDIJAPAN</a></div></div>${quickMed}</article></section>
 <section class="wall dark">${head('SCENES', '业务场景')}<div class="duo wrap">${show('s1', 'c-hub', 'JapanHub', '日本代购与转运', [
   ['ware.webp', '仓储保管', '商品抵达日本仓库，免费存放 30 天起。'],
   ['port.webp', '国际运输', '按打包后的重量计算运费，寄往中国。'],
-  ['skin.webp', '自营好物', '精选日本商品，直接下单。'],
+  ['skin.webp', '自营好物', '精选日本商品，即将上架。'],
   ['pot.webp', '委托代购', '一个链接、一张图片，由我们报价并购买。'],
   ['parcel2.webp', '合箱打包', '多件商品，合为一箱。'],
 ])}${show('s2', 'c-med', 'MEDIJAPAN', '日本就医咨询', [
@@ -69,7 +69,7 @@ const svc = (n, cls, en, zh, f, list, to, out, label) => `<article class="svc ${
 
 export const business = () => `${titleBar('BUSINESS', '公司业务')}
 <section class="lead wrap"><h2 class="zh">两项业务，同一种做法</h2><p>JapanHub 让日本的商品安心抵达中国，<br class="pc">MEDIJAPAN 协助您了解日本就医。</p><p>先说明，再确认，然后办理。两项业务都遵循同样的步骤。</p></section>
-${svc(1, 'c-hub', 'JapanHub', '日本代购与转运', 'parcel2.webp', ['自营商店：精选日本商品，直接下单，免收手续费。', '委托代购：一个链接、一张图片或一个型号，由我们报价并购买。', '合箱转运：自行购买的商品集于日本仓库，合为一箱，寄往中国。'], '/business/japanhub', J, '进入 JapanHub')}
+${svc(1, 'c-hub', 'JapanHub', '日本代购与转运', 'parcel2.webp', ['自营商店：精选日本商品，免收手续费，即将上架。', '委托代购：一个链接、一张图片或一个型号，由我们报价并购买。', '合箱转运：自行购买的商品集于日本仓库，合为一箱，寄往中国。'], '/business/japanhub', J, '进入 JapanHub')}
 ${svc(2, 'c-med', 'MEDIJAPAN', '日本就医咨询', 'desk.webp', ['精密体检：依年龄与关注部位，选择合适的体检项目。', '癌症筛查：结合家族史与身体状况，了解可行的检查。', '第二诊疗：已有诊断时，请日本专科医生审阅资料，听取另一种意见。'], '/business/medijapan', M, '进入医疗网站')}
 <section class="flow">${head('FLOW', '办理流程')}<ol class="wrap">${flow.map(([i, h, p], n) => `<li><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true">${ico[i]}</svg></span><div><span class="en">STEP 0${n + 1}</span><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol></section>
 ${contactBand()}`;
@@ -77,7 +77,7 @@ ${contactBand()}`;
 /* ---------- JapanHub ---------- */
 export const japanhub = () => `${titleBar('JapanHub', '日本代购与转运', 'c-hub')}
 <section class="lead wrap"><h2 class="zh">日本好物，安心抵达</h2><p>报价、付款、入库照片与物流单号，每一步都清楚可见，用手机就能办理。</p></section>
-<section class="hub in">${head('SERVICE', '三项服务')}<ul class="cards wrap">${[['skin2.webp', '自营商店', '精选日本商品，直接下单，免收手续费。'], ['pot2.webp', '委托代购', '一个链接、一张图片或一个型号，由我们报价并购买。'], ['ware2.webp', '合箱转运', '自行购买的商品集于日本仓库，合为一箱，寄往中国。']].map(([f, h, p]) => `<li><figure>${img(f)}</figure><div class="x"><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ul>
+<section class="hub in">${head('SERVICE', '三项服务')}<ul class="cards wrap">${[['skin2.webp', '自营商店', '精选日本商品，免收手续费，即将上架。'], ['pot2.webp', '委托代购', '一个链接、一张图片或一个型号，由我们报价并购买。'], ['ware2.webp', '合箱转运', '自行购买的商品集于日本仓库，合为一箱，寄往中国。']].map(([f, h, p]) => `<li><figure>${img(f)}</figure><div class="x"><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ul>
 <div class="track" id="track"><div class="stage wrap"><div class="dev"><div class="phone" id="phone"><div class="screen" id="screen"><img src="/assets/img/app-home.webp" width="479" height="992" alt="JapanHub 首页画面"><img src="/assets/img/app-freight.webp" width="479" height="992" alt="JapanHub 运费试算画面"><span class="lens" id="lens"></span></div></div></div><div>${steps([['提出需求', '发来链接、图片或型号，询价免费。'], ['确认报价', '商品价、手续费与日本国内运费一并列明，确认后付款。'], ['入库保管', '商品抵达日本仓库，可拍照查看，也可等候凑齐合箱。'], ['寄往中国', '国际运费按打包后的重量计算，付清后寄出。']])}</div></div></div></section>
 <section class="fees wrap">${head('PRICE', '主要收费')}<dl>${[['代购手续费', '商品价 5%', ['每件最低 500 日元', '最高 1,000 日元']], ['日本仓库存放', '免费 30 天起', ['会员等级越高', '免费期越长']], ['付款后取消', '15 分钟内', ['可在订单中自行取消', '全额退款']], ['未能购得', '全额退回', ['含商品价、手续费', '与日本国内运费']]].map(([a, b, c]) => `<div><dt>${a}</dt><dd class="n">${b}</dd><dd>${nb(...c)}</dd></div>`).join('')}</dl><a class="btn" href="${J}/zh-CN/fees">查看全部收费</a></section>
 ${faq('c-hub gr', [

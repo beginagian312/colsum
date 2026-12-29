@@ -15,7 +15,7 @@ export const news = [
     slug: 'japanhub-renewal', date: '2026.12.28', tag: '服务', image: 'skin2.webp',
     title: 'JapanHub 新版上线',
     body: [
-      '自营商店、委托代购与合箱转运，现在可以在同一个网站里办理。',
+      '委托代购与合箱转运，现在可以在同一个网站里办理。自营商店的商品即将上架。',
       '报价、付款、入库照片和物流单号，用手机就能查看。',
     ],
     link: [sites.japanhub, '进入 JapanHub'],
