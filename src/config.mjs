@@ -12,12 +12,12 @@ export const company = {
 };
 
 // 照片：放进 public/assets/img/ 后写文件名，例如 'representative.webp'
-export const photos = { representative: null, map: null, wechat: null };
+export const photos = { representative: null, map: null, wechat: 'wechat-qr.jpg' };
 
 // 两个业务网站的网址。搬家后只改这里。
 export const sites = {
-  japanhub: 'https://daipai.colsum.com',
-  medical: 'https://colsum.com',
+  japanhub: 'https://jiyun.colsum.com',
+  medical: 'https://yiliao.colsum.com',
 };
 
 // 正式网址，用于分享卡片

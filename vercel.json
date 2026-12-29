@@ -37,5 +37,42 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/medical",
+      "destination": "https://yiliao.colsum.com/medical",
+      "permanent": false
+    },
+    {
+      "source": "/services",
+      "destination": "https://yiliao.colsum.com/services",
+      "permanent": false
+    },
+    {
+      "source": "/apply",
+      "destination": "https://yiliao.colsum.com/apply",
+      "permanent": false
+    },
+    {
+      "source": "/faq",
+      "destination": "https://yiliao.colsum.com/faq",
+      "permanent": false
+    },
+    {
+      "source": "/success",
+      "destination": "https://yiliao.colsum.com/success",
+      "permanent": false
+    },
+    {
+      "source": "/admin",
+      "destination": "https://yiliao.colsum.com/admin",
+      "permanent": false
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://yiliao.colsum.com/admin/:path*",
+      "permanent": false
+    }
   ]
 }
