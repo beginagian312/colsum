@@ -194,3 +194,5 @@ h1,h2,h3{text-wrap:balance}
 .fees dd .nb{display:block}
 @media(max-width:760px){.about p,.lead p{text-wrap:balance}}
 .xt{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}form button:disabled{opacity:.55;cursor:progress}#ok.bad{color:var(--red)}
+
+.cog.one{grid-template-columns:1fr;max-width:860px}.face>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

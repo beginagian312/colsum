@@ -1,4 +1,4 @@
-import { company, sites } from './config.mjs';
+import { company, contactForm, sites } from './config.mjs';
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const J = sites.japanhub;
@@ -36,7 +36,7 @@ export function header(path, trail) {
 }
 
 // 每页最后统一的“联系我们”
-export const contactBand = () => `<section class="contact">${img('port.webp')}<div class="panel">${head('CONTACT', '联系我们')}<p><span class="nb">中文、日文均可。</span><span class="nb">${company.hours}</span></p><div class="ways"><a href="tel:${company.phone.replaceAll('-', '')}">电话<b class="en">${company.phone}</b></a><a href="/contact">在线留言<b>填写留言表</b></a></div></div></section>`;
+export const contactBand = () => `<section class="contact">${img('port.webp')}<div class="panel">${head('CONTACT', '联系我们')}<p><span class="nb">中文、日文均可。</span><span class="nb">${company.hours}</span></p><div class="ways"><a href="tel:${company.phone.replaceAll('-', '')}">电话<b class="en">${company.phone}</b></a><a href="/contact">${contactForm ? '在线留言<b>填写留言表</b>' : '微信与邮箱<b>查看联系方式</b>'}</a></div></div></section>`;
 
 export const footer = () => `<footer><div>${logo}<p class="adr">${company.address ? esc(company.address) + '<br>' : ''}电话 ${company.phone}<br>${company.email}</p><ul><li><a href="/about">关于我们</a></li><li><a href="/business">公司业务</a></li><li><a href="/business/japanhub">JapanHub</a></li><li><a href="/business/medijapan">MEDIJAPAN</a></li><li><a href="/news">最新消息</a></li><li><a href="/contact">联系我们</a></li></ul></div>
 <div class="end"><p><a href="/privacy">隐私政策</a><span>网站图片为示意图，并非本公司实景。</span></p><p>© 2026 colsum株式会社</p></div></footer>`;

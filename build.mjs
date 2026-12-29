@@ -16,7 +16,7 @@ const pages = [
   ['/about', P.about(), `关于我们｜${co}`, 'colsum株式会社的公司理念、代表的话和公司概要。', [[null, '关于我们']]],
   ['/business', P.business(), `公司业务｜${co}`, 'colsum 的两项业务：JapanHub 日本代购与转运，MEDIJAPAN 日本就医咨询。', [[null, '公司业务']]],
   ['/business/japanhub', P.japanhub(), `JapanHub 日本代购与转运｜${co}`, '自营商店、委托代购与合箱转运。了解办理步骤、主要收费和常见问题。', [['/business', '公司业务'], [null, 'JapanHub']]],
-  ['/business/medijapan', P.medijapan(), `MEDIJAPAN 日本就医咨询｜${co}`, '精密体检、癌症筛查与第二诊疗的咨询和协调。了解就医步骤和各自负责的范围。', [['/business', '公司业务'], [null, 'MEDIJAPAN']]],
+  ['/business/medijapan', P.medijapan(), `MEDIJAPAN 日本就医咨询｜${co}`, '精密体检、癌症筛查与第二诊疗的咨询。了解就医步骤和各自负责的范围。', [['/business', '公司业务'], [null, 'MEDIJAPAN']]],
   ['/contact', P.contact(), `联系我们｜${co}`, '电话、邮箱、微信和在线留言，中文、日文均可。', [[null, '联系我们']]],
   ['/privacy', P.privacy(), `隐私政策｜${co}`, 'colsum株式会社公司网站的隐私政策。', [[null, '隐私政策']]],
   ['/404', P.notFound(), `找不到页面｜${co}`, '找不到这个页面。', [[null, '找不到页面']]],

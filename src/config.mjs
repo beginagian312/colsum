@@ -1,10 +1,10 @@
-// 公司资料：填好一项，网页上就显示一项；null 表示还没有资料，会显示“待补”。
+// 公司资料：填好一项，网页上就显示一项；null 表示还没有资料，那一行不显示。
 export const company = {
   name: 'colsum株式会社',
   representative: null, // 代表人姓名，例如 '山田 太郎'
   founded: null, // '2020年1月'
   capital: null, // '1,000 万日元'
-  licence: null, // 许可名称和编号；没有许可就写 false，这一行会去掉
+  licence: null, // 许可名称和编号
   address: null,
   phone: '050-6867-8970',
   email: 'info@colsum.com',
@@ -24,4 +24,7 @@ export const sites = {
 export const origin = 'https://colsum.com';
 
 // true = 测试版：不让搜索引擎收录。正式上线前改成 false。
-export const preview = true;
+export const preview = false;
+
+// 在线留言表。Vercel 里设置好 RESEND_API_KEY 之后改成 true
+export const contactForm = false;
