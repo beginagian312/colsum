@@ -196,3 +196,11 @@ h1,h2,h3{text-wrap:balance}
 .xt{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}form button:disabled{opacity:.55;cursor:progress}#ok.bad{color:var(--red)}
 
 .cog.one{grid-template-columns:1fr;max-width:860px}.face>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* 首页两项业务：两个按钮；宽屏时右侧放三个常用入口 */
+.quick b{font-weight:inherit}.quick small{display:none}
+.bt2{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.bt2 .btn{margin:0;min-width:148px;padding:0 16px;white-space:nowrap}.card .go{background:#fff;color:var(--b)}.card .go:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.quick .lk{flex-basis:100%;margin-top:10px}.door>.quick{grid-column:2;margin-top:-38px;padding-bottom:48px;position:relative}.door.rv>.quick{grid-column:1}
+@media(min-width:1500px){.bt2 .btn{min-width:176px;padding:0 20px}}
+@media(min-width:1180px){.door{grid-template-columns:minmax(0,6fr) minmax(0,4.6fr) minmax(0,3.2fr);padding-inline:var(--out)}.door.rv{grid-template-columns:minmax(0,4.6fr) minmax(0,3.2fr) minmax(0,6fr)}.rv .pic{grid-column:3}.door>.quick{display:block;grid-column:3;grid-row:1;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.34)}.door.rv>.quick{grid-column:2;grid-row:1}.door>.quick a{display:block;padding:20px 30px 20px 0;border-bottom:1px solid rgba(255,255,255,.34);text-decoration:none;position:relative;transition:padding .35s}.door>.quick a::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;border:solid #fff;border-width:1.5px 1.5px 0 0;transform:translateY(-50%) rotate(45deg)}.door>.quick a:hover{padding-left:10px}.door>.quick b{display:block;font-size:16px;font-weight:700}.door>.quick small{display:block;font-size:13px;line-height:1.7;margin-top:3px;color:rgba(255,255,255,.82)}}
+@media(max-width:760px){.bt2 .btn{width:100%}.door>.quick{margin:-30px 0 0;padding:0 22px 40px calc(14% + 22px)}.door.rv>.quick{padding:0 calc(14% + 14px) 40px 22px}}

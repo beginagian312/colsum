@@ -4,8 +4,9 @@ import { J, M, MARK, contactBand, esc, head, img, titleBar } from './layout.mjs'
 
 const cur = (f, alt) => `<div class="cur">${img(f, alt)}</div>`;
 const nb = (...a) => a.map((x) => `<span class="nb">${x}</span>`).join('');
-const quickHub = `<div class="quick"><a href="${J}/zh-CN/buy">发链接询价</a><a href="${J}/zh-CN/freight">试算运费</a><a href="${J}/zh-CN/my-warehouse">我的包裹</a></div>`;
-const quickMed = `<div class="quick"><a href="${M}/contact">提交咨询</a><a href="${M}/apply">就医流程</a><a href="${M}/faq">常见问题</a></div>`;
+const quick = (list) => `<div class="quick">${list.map(([u, t, d]) => `<a href="${u}"><b>${t}</b><small>${d}</small></a>`).join('')}</div>`;
+const quickHub = quick([[`${J}/zh-CN/buy`, '发链接询价', '看中的商品，发来链接或图片即可'], [`${J}/zh-CN/freight`, '试算运费', '输入重量，查看各种寄法的价格'], [`${J}/zh-CN/my-warehouse`, '我的包裹', '查看入库照片与物流单号']]);
+const quickMed = quick([[`${M}/contact`, '提交咨询', '留下微信、手机或邮箱中的一种'], [`${M}/apply`, '就医流程', '从咨询到就诊的每一步'], [`${M}/faq`, '常见问题', '费用、签证与所需资料']]);
 const newsCards = (list) => `<ul class="cards nw wrap">${list.map((n) => `<li><a href="/news/${n.slug}"><figure>${img(n.image)}</figure><div class="x"><h3>${n.title}</h3><p><time datetime="${n.date.replaceAll('.', '-')}">${n.date}</time><span>${n.tag}</span></p></div></a></li>`).join('')}</ul>`;
 const faq = (cls, list) => `<section class="faq ${cls}">${head('FAQ', '常见问题')}<div class="one wrap">${list.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
 const steps = (list) => `<ol class="steps">${list.map(([h, p], i) => `<li${i ? '' : ' class="on"'}><span class="en">STEP 0${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol><div class="bar"><i></i></div>`;
@@ -16,8 +17,8 @@ const show = (id, cls, name, zh, items) => `<div class="show ${cls}" id="${id}" 
 export const home = () => `<section class="hero"><div class="blk"></div><div class="ph"><div class="cur"><picture><source media="(max-width:760px)" srcset="/assets/img/sea-phone.webp"><img src="/assets/img/sea.webp" alt="富士山前的海面，一艘货船驶过" fetchpriority="high"></picture></div></div><div class="big" aria-hidden="true">${MARK}<b class="en">colsum</b><small>株式会社</small></div><h1>以信为桥，连接日本与中国</h1></section>
 <section class="about wrap"><h2 class="zh">扎根日本，懂得中国</h2><p>colsum株式会社在日本经营，用中文服务中国客户。</p><p>无论选购日本商品，还是赴日就医，<br>语言、规则与沟通，都由我们承接。</p><p>价格与做法先行说明，您确认之后，我们再着手办理。</p><a class="btn" href="/about">关于我们</a></section>
 <section class="doors">${head('BUSINESS', '公司业务')}
-<article class="door c-hub"><div class="pic" data-in>${cur('parcel.webp', '窗边木桌上待寄出的包裹示意图')}</div><div class="card"><h3>JapanHub</h3><strong>日本代购与转运</strong><p>从询价、购买、入库，到合箱寄往中国，一站办理。</p><a class="btn" href="/business/japanhub">了解 JapanHub</a>${quickHub}</div></article>
-<article class="door rv c-med"><div class="pic" data-in>${cur('room.webp', '白色纱帘前的木长椅示意图')}</div><div class="card"><h3>MEDIJAPAN</h3><strong>日本就医咨询</strong><p>体检、癌症筛查与第二诊疗，从了解项目到整理资料。</p><a class="btn" href="/business/medijapan">了解 MEDIJAPAN</a>${quickMed}</div></article></section>
+<article class="door c-hub"><div class="pic" data-in>${cur('parcel.webp', '窗边木桌上待寄出的包裹示意图')}</div><div class="card"><h3>JapanHub</h3><strong>日本代购与转运</strong><p>从询价、购买、入库，到合箱寄往中国，一站办理。</p><div class="bt2"><a class="btn go" href="${J}">进入 JapanHub</a><a class="btn" href="/business/japanhub">了解 JapanHub</a></div></div>${quickHub}</article>
+<article class="door rv c-med"><div class="pic" data-in>${cur('room.webp', '白色纱帘前的木长椅示意图')}</div><div class="card"><h3>MEDIJAPAN</h3><strong>日本就医咨询</strong><p>体检、癌症筛查与第二诊疗，从了解项目到整理资料。</p><div class="bt2"><a class="btn go" href="${M}">进入 MEDIJAPAN</a><a class="btn" href="/business/medijapan">了解 MEDIJAPAN</a></div></div>${quickMed}</article></section>
 <section class="wall dark">${head('SCENES', '业务场景')}<div class="duo wrap">${show('s1', 'c-hub', 'JapanHub', '日本代购与转运', [
   ['ware.webp', '仓储保管', '商品抵达日本仓库，免费存放 30 天起。'],
   ['port.webp', '国际运输', '按打包后的重量计算运费，寄往中国。'],
