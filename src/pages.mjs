@@ -68,6 +68,20 @@ const ico = {
   ok: '<circle cx="32" cy="32" r="24"/><path d="M21 33l8 8 15-17"/>',
   go: '<path d="M32 7l23 12v26L32 57 9 45V19zM9 19l23 12 23-12M32 31v26M20 13l23 12"/>',
 };
+// 常见问题：详情页用全部，公司业务页各挑三条
+const hubFaq = [
+  ['商品没有买到，费用怎么处理？', '商品价、手续费和日本国内运费，全部退回您的 JapanHub 钱包。'],
+  ['付款之后还能取消吗？', '付款后 15 分钟内，可以在订单中自行取消，全额退款。超过 15 分钟，请联系客服。'],
+  ['付款后商家涨价怎么办？', '我们先不购买，会询问您补差价还是全额退款，由您决定后再办理。'],
+  ['自己在日本网站买的商品，能代为寄送吗？', '可以。寄到我们的日本仓库，收件人写上您的会员编号；入库后，在网站上选择要寄出的商品。'],
+];
+const medFaq = [
+  ['你们是医院吗？', '不是。我们负责说明项目、整理资料和各医院的条件，诊断和治疗都由医院的医生进行。'],
+  ['日本的医院都可以预约吗？', '不是。有些医院不接待海外患者，有些只接受日本政府登记机构的申请。我们会说明各医院公布的条件和申请渠道。'],
+  ['首次咨询需要准备什么？', '请说明想做的检查，或目前的病情。如有病历、检查报告和用药清单，请一并提供。'],
+  ['不会日语可以吗？', '可以。咨询使用中文。医院内的翻译安排因医院而异，请在申请时确认。'],
+];
+const ask = (cls, en, zh, to, list) => `<div class="${cls}"><h3><span lang="en">${en}</span><small>${zh}</small></h3>${list.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}<a class="mo" href="${to}">查看更多问题</a></div>`;
 // 办理流程：两项业务各一条
 const line = (cls, en, zh, to, list) => `<div class="fr ${cls}"><div class="fh"><h3 lang="en">${en}</h3><p>${zh}</p><a class="btn" href="${to}">查看详情</a></div><ol>${list.map(([i, h, p], n) => `<li><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true">${ico[i]}</svg></span><span class="en">STEP 0${n + 1}</span><h4>${h}</h4><p>${p}</p></li>`).join('')}</ol></div>`;
 // 两项业务各做什么，公司业务页和详情页共用
@@ -80,6 +94,7 @@ export const business = () => `${titleBar('BUSINESS', '公司业务')}
 ${svc(1, 'c-hub', 'JapanHub', '日本商店、代购与集运', 'parcel2.webp', hubList, '/business/japanhub', J, '进入 JapanHub')}
 ${svc(2, 'c-med', 'MEDIJAPAN', '日本就医与医美咨询', 'desk.webp', medList, '/business/medijapan', M, '进入 MEDIJAPAN')}
 <section class="fl">${head('FLOW', '办理流程')}${line('c-hub', 'JapanHub', '购买与寄送', '/business/japanhub', [['talk', '提出需求', '发来链接、图片或型号，询价免费。'], ['doc', '确认报价', '商品价、手续费与日本国内运费一并列明，确认后付款。'], ['go', '入库保管', '商品抵达日本仓库，可拍照查看，也可等候凑齐合箱。'], ['car', '寄往中国', '国际运费按打包后的重量计算，付清后寄出。']])}${line('c-med', 'MEDIJAPAN', '咨询与就诊', '/business/medijapan', [['talk', '说明情况', '想做的检查，或目前的病情；已有报告，一并发来。'], ['doc', '方案费用', '整理可选的医院、流程与预计费用，供您比较。'], ['ok', '正式申请', '向医院或日本政府登记的机构提出申请，由他们答复能否接待。'], ['med', '来日就诊', '带上整理好的资料与问题清单，由医院的医生诊察。']])}</section>
+<section class="qa">${head('FAQ', '常见问题')}<div class="qc">${ask('c-hub', 'JapanHub', '购买与寄送', '/business/japanhub', [0, 2, 3].map((i) => hubFaq[i]))}${ask('c-med', 'MEDIJAPAN', '咨询与就诊', '/business/medijapan', [0, 1, 3].map((i) => medFaq[i]))}</div></section>
 ${contactBand()}`;
 
 /* ---------- JapanHub ---------- */
@@ -89,12 +104,7 @@ export const japanhub = () => `${titleBar('JapanHub', '日本商店、代购与�
 <div class="calc wrap"><p><b>运费试算</b><span>寄回中国要多少钱，填上重量就能算出来。</span></p><a class="btn" href="${J}/zh-CN/freight">试算运费</a></div>
 <div class="track" id="track"><div class="stage wrap"><div class="dev"><div class="phone" id="phone"><div class="screen" id="screen"><img src="/assets/img/app-home.webp" width="479" height="992" alt="JapanHub 首页画面"><img src="/assets/img/app-freight.webp" width="479" height="992" alt="JapanHub 运费试算画面"><span class="lens" id="lens"></span></div></div></div><div>${steps([['提出需求', '发来链接、图片或型号，询价免费。'], ['确认报价', '商品价、手续费与日本国内运费一并列明，确认后付款。'], ['入库保管', '商品抵达日本仓库，可拍照查看，也可等候凑齐合箱。'], ['寄往中国', '国际运费按打包后的重量计算，付清后寄出。']])}</div></div></div></section>
 <section class="fees wrap">${head('PRICE', '主要收费')}<dl>${[['代购手续费', '商品价 5%', ['每件最低 500 日元', '最高 1,000 日元']], ['日本仓库存放', '免费 30 天起', ['会员等级越高', '免费期越长']], ['付款后取消', '15 分钟内', ['可在订单中自行取消', '全额退款']], ['未能购得', '全额退回', ['含商品价、手续费', '与日本国内运费']]].map(([a, b, c]) => `<div><dt>${a}</dt><dd class="n">${b}</dd><dd>${nb(...c)}</dd></div>`).join('')}</dl><a class="btn" href="${J}/zh-CN/fees">查看全部收费</a></section>
-${faq('c-hub gr', [
-  ['商品没有买到，费用怎么处理？', '商品价、手续费和日本国内运费，全部退回您的 JapanHub 钱包。'],
-  ['付款之后还能取消吗？', '付款后 15 分钟内，可以在订单中自行取消，全额退款。超过 15 分钟，请联系客服。'],
-  ['付款后商家涨价怎么办？', '我们先不购买，会询问您补差价还是全额退款，由您决定后再办理。'],
-  ['自己在日本网站买的商品，能代为寄送吗？', '可以。寄到我们的日本仓库，收件人写上您的会员编号；入库后，在网站上选择要寄出的商品。'],
-])}
+${faq('c-hub gr', hubFaq)}
 <section class="cta c-hub"><h2 class="zh">从一个链接开始</h2><p>看中的商品，把链接或图片发给我们，询价免费。</p><a class="btn" href="${J}">进入 JapanHub</a>${toolsHub}</section>
 ${contactBand()}`;
 
@@ -110,12 +120,7 @@ export const medijapan = () => `${titleBar('MEDIJAPAN', '日本就医与医美�
 <section class="med"><div class="band rv" data-in>${cur('desk.webp', '窗边的诊疗咨询室示意图')}</div><div class="sheet"><h2 class="zh">咨询范围</h2><ul>${medList.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>
 <div class="track" id="track2"><div class="stage st2 wrap"><div class="dev"><div class="paper" id="paper"><p><b>就医资料</b><small>示例</small></p><ol>${paper.map(([h, r], i) => `<li${i ? '' : ' class="on"'}><h4><span class="en">0${i + 1}</span>${h}<i></i></h4><div><dl>${r.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></li>`).join('')}</ol></div></div><div>${steps([['说明情况', '想做的检查，或目前的病情；已有报告，一并发来。'], ['方案与费用', '整理可选的医院、流程与预计费用，供您比较。'], ['正式申请', '向医院或日本政府登记的机构提出申请，由他们答复能否接待。'], ['来日就诊', '带上整理好的资料与问题清单，由医院的医生诊察。']])}</div></div></div></section>
 <section class="scope">${head('SCOPE', '各自负责什么')}<div class="wrap"><div class="us"><h3>我们负责</h3><ul><li>整理病历、报告等资料</li><li>整理各医院公布的接待条件</li><li>说明申请渠道与步骤</li><li>列出要问医生和医院的问题</li></ul></div><div><h3>由医院决定</h3><ul><li>能否接待</li><li>检查与治疗的内容</li><li>诊断结果</li><li>实际费用</li></ul></div></div><p class="wrap">本公司不是医疗机构，不做诊断和治疗。</p></section>
-${faq('c-med', [
-  ['你们是医院吗？', '不是。我们负责说明项目、整理资料和各医院的条件，诊断和治疗都由医院的医生进行。'],
-  ['日本的医院都可以预约吗？', '不是。有些医院不接待海外患者，有些只接受日本政府登记机构的申请。我们会说明各医院公布的条件和申请渠道。'],
-  ['首次咨询需要准备什么？', '请说明想做的检查，或目前的病情。如有病历、检查报告和用药清单，请一并提供。'],
-  ['不会日语可以吗？', '可以。咨询使用中文。医院内的翻译安排因医院而异，请在申请时确认。'],
-])}
+${faq('c-med', medFaq)}
 <section class="cta c-med"><h2 class="zh">先从了解开始</h2><p>还没有决定也没关系，先说明情况，再看有哪些选择。</p><a class="btn" href="${M}">进入 MEDIJAPAN</a>${toolsMed}</section>
 ${contactBand()}`;
 
