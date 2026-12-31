@@ -234,3 +234,4 @@ footer>.ft{display:grid;grid-template-columns:1.7fr repeat(3,.62fr);align-items:
 .nf{gap:8px;margin-bottom:24px}.nf button{flex:1;min-width:0;padding-inline:4px}.nb2{grid-template-columns:1fr;gap:16px}.nb2 a,.nb2 .top a{height:360px}.nb2 h3,.nb2 .top h3{font-size:19px}.nb2 p{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 footer>.ft{grid-template-columns:1fr 1fr;gap:32px 20px;padding-block:44px}}
 :lang(ja) .sc .kv li{grid-template-columns:12em 1fr}@media(max-width:760px){:lang(ja) .sc .kv li{grid-template-columns:1fr;gap:2px}}
+.ph1 .face>img{object-position:78% 50%}@media(max-width:760px){.ph1 .face{aspect-ratio:1}}
