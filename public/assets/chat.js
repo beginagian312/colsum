@@ -5,7 +5,9 @@ if (box) {
   const panel = el('aip'), btn = el('aib'), log = el('ail'), form = el('aif'), input = el('ait'), send = form.querySelector('button');
   let talk = [], busy = false;
   const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(talk)); } catch { /* 不能保存也照常使用 */ } };
-  const add = (who, text) => { const p = document.createElement('p'); p.className = who === 'user' ? 'au' : 'am'; p.textContent = text; log.append(p); log.scrollTop = who === 'user' ? log.scrollHeight : p.offsetTop - 90; return p; };
+  // 只有本公司的网址可以点
+  const write = (p, text) => text.split(/(https:\/\/(?:[a-z]+\.)?colsum\.com(?:\/[\w/-]*)?)/).forEach((t, i) => { if (i % 2) { const a = document.createElement('a'); a.href = t; a.textContent = t; a.target = '_blank'; a.rel = 'noopener'; p.append(a); } else p.append(t); });
+  const add = (who, text) => { const p = document.createElement('p'); p.className = who === 'user' ? 'au' : 'am'; write(p, text); log.append(p); log.scrollTop = who === 'user' ? log.scrollHeight : p.offsetTop - 90; return p; };
   const say = (role, content) => { talk.push({ role, content }); talk = talk.slice(-20); keep(); return add(role, content); };
   const show = (o) => { panel.hidden = !o; box.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? d.close : d.open); if (o) { log.scrollTop = log.scrollHeight * (talk.length > 0); if (matchMedia('(min-width:761px)').matches) input.focus(); } };
   input.placeholder = d.ph;
@@ -19,7 +21,7 @@ if (box) {
     const wait = add('assistant', d.wait); wait.classList.add('aw');
     let text = '', status = 0;
     try {
-      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: talk.slice(-7) }) });
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: document.documentElement.lang, messages: talk.slice(-7) }) });
       status = r.status; text = (await r.json()).reply || '';
     } catch { /* 断网，按没有回答处理 */ }
     wait.remove(); busy = false; send.disabled = false;
