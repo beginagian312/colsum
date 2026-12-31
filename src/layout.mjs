@@ -29,7 +29,7 @@ export function header(path, trail) {
 <nav id="nav" aria-label="主导航">
 <a href="/"${at('/')}>首页</a>
 <a href="/about"${at('/about')}>关于我们</a>
-<div class="sub"><a href="/business"${at('/business')}>公司业务</a><div class="dd"><a class="c-hub" href="/business/japanhub"${at('/business/japanhub')}><b>JapanHub</b><small>日本代购与转运</small></a><a class="c-med" href="/business/medijapan"${at('/business/medijapan')}><b>MEDIJAPAN</b><small>日本就医咨询</small></a></div></div>
+<div class="sub"><a href="/business"${at('/business')}>公司业务</a><div class="dd"><a class="c-hub" href="/business/japanhub"${at('/business/japanhub')}><b>JapanHub</b><small>日本商店、代购与集运</small></a><a class="c-med" href="/business/medijapan"${at('/business/medijapan')}><b>MEDIJAPAN</b><small>日本就医与医美咨询</small></a></div></div>
 <a href="/news"${at('/news')}>最新消息</a>
 <a class="nc" href="/contact"${at('/contact')}>联系我们</a>
 </nav><!--lang-->${crumb(trail)}</header>`;
@@ -38,5 +38,6 @@ export function header(path, trail) {
 // 每页最后统一的“联系我们”
 export const contactBand = () => `<section class="contact">${img('port.webp')}<div class="panel">${head('CONTACT', '联系我们')}<p><span class="nb">中文、日文均可。</span><span class="nb">${company.hours}</span></p><div class="ways"><a href="tel:${company.phone.replaceAll('-', '')}">电话<b class="en">${company.phone}</b></a><a href="/contact">${contactForm ? '在线留言<b>填写留言表</b>' : '微信与邮箱<b>查看联系方式</b>'}</a></div></div></section>`;
 
-export const footer = () => `<footer><div>${logo}<p class="adr">${company.address ? esc(company.address) + '<br>' : ''}电话 ${company.phone}<br>${company.email}</p><ul><li><a href="/about">关于我们</a></li><li><a href="/business">公司业务</a></li><li><a href="/business/japanhub">JapanHub</a></li><li><a href="/business/medijapan">MEDIJAPAN</a></li><li><a href="/news">最新消息</a></li><li><a href="/contact">联系我们</a></li></ul></div>
+const col = (h, list) => `<div class="fc"><b>${h}</b>${list.map(([t, to]) => `<a href="${to}">${t}</a>`).join('')}</div>`;
+export const footer = () => `<footer><div class="ft"><div class="fi">${logo}<dl>${company.address ? `<div><dt>地址</dt><dd>${esc(company.address)}</dd></div>` : ''}<div><dt>电话</dt><dd>${company.phone}</dd></div><div><dt>邮箱</dt><dd>${company.email}</dd></div></dl></div>${col('JapanHub', ['自营商店', '委托代购', '集运服务'].map((t) => [t, '/business/japanhub']))}${col('MEDIJAPAN', ['精密体检', '癌症筛查', '第二诊疗', '医疗美容'].map((t) => [t, '/business/medijapan']))}${col('公司信息', [['关于我们', '/about'], ['公司业务', '/business'], ['最新消息', '/news'], ['联系我们', '/contact']])}</div>
 <div class="end"><p><a href="/privacy">隐私政策</a><span>网站图片为示意图，并非本公司实景。</span></p><p>© 2026 colsum株式会社</p></div></footer>`;

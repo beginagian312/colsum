@@ -12,12 +12,12 @@ const co = 'colsum株式会社';
 const ver = (f) => `/assets/${f}?v=${createHash('sha1').update(readFileSync(`public/assets/${f}`)).digest('hex').slice(0, 8)}`;
 const file = { boot: ver('boot.js'), css: ver('style.css'), js: ver('site.js') };
 const pages = [
-  ['/', P.home(), `${co}｜日本代购转运与就医咨询`, 'colsum株式会社在日本经营，用中文服务中国客户：日本商品代购与转运（JapanHub），日本就医咨询（MEDIJAPAN）。'],
+  ['/', P.home(), `${co}｜日本代购集运与就医咨询`, 'colsum株式会社在日本经营，用中文服务中国客户：日本商品的销售、代购与集运（JapanHub），日本就医与医美咨询（MEDIJAPAN）。'],
   ['/about', P.about(), `关于我们｜${co}`, 'colsum株式会社的公司理念、代表的话和公司概要。', [[null, '关于我们']]],
-  ['/business', P.business(), `公司业务｜${co}`, 'colsum 的两项业务：JapanHub 日本代购与转运，MEDIJAPAN 日本就医咨询。', [[null, '公司业务']]],
-  ['/business/japanhub', P.japanhub(), `JapanHub 日本代购与转运｜${co}`, '自营商店、委托代购与合箱转运。了解办理步骤、主要收费和常见问题。', [['/business', '公司业务'], [null, 'JapanHub']]],
-  ['/business/medijapan', P.medijapan(), `MEDIJAPAN 日本就医咨询｜${co}`, '精密体检、癌症筛查与第二诊疗的咨询。了解就医步骤和各自负责的范围。', [['/business', '公司业务'], [null, 'MEDIJAPAN']]],
-  ['/contact', P.contact(), `联系我们｜${co}`, '电话、邮箱、微信和在线留言，中文、日文均可。', [[null, '联系我们']]],
+  ['/business', P.business(), `公司业务｜${co}`, 'colsum 的两项业务：JapanHub 日本商店、代购与集运，MEDIJAPAN 日本就医与医美咨询。', [[null, '公司业务']]],
+  ['/business/japanhub', P.japanhub(), `JapanHub 日本商店、代购与集运｜${co}`, '自营商店、委托代购与集运服务。了解办理步骤、主要收费和常见问题。', [['/business', '公司业务'], [null, 'JapanHub']]],
+  ['/business/medijapan', P.medijapan(), `MEDIJAPAN 日本就医与医美咨询｜${co}`, '精密体检、癌症筛查、第二诊疗与医疗美容的咨询。了解就医步骤和各自负责的范围。', [['/business', '公司业务'], [null, 'MEDIJAPAN']]],
+  ['/contact', P.contact(), `联系我们｜${co}`, '电话、邮箱和微信，中文、日文均可。', [[null, '联系我们']]],
   ['/privacy', P.privacy(), `隐私政策｜${co}`, 'colsum株式会社公司网站的隐私政策。', [[null, '隐私政策']]],
   ['/404', P.notFound(), `找不到页面｜${co}`, '找不到这个页面。', [[null, '找不到页面']]],
 ];

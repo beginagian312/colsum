@@ -42,6 +42,17 @@ stage('track', (n) => {
 });
 stage('track2', (n) => document.querySelectorAll('#paper li').forEach((e, i) => { e.classList.toggle('on', i === n); e.classList.toggle('ok', i < n); }));
 
+// 最新消息：按分类看
+const nf = $('nf');
+if (nf) {
+  const bs = [...nf.children], ls = [...document.querySelectorAll('.nb2 li')];
+  bs.forEach((b, i) => { b.onclick = () => {
+    bs.forEach((x) => x.setAttribute('aria-pressed', x === b));
+    let first = true;
+    ls.forEach((l) => { const show = !i || l.querySelector('span').textContent === b.textContent; l.hidden = !show; l.classList.toggle('top', show && first); if (show) first = false; });
+  }; });
+}
+
 // 首页业务场景：两组图片轮流播放
 {
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;

@@ -7,7 +7,7 @@ export const news = [
     title: 'colsum 公司网站全新改版',
     body: [
       '公司网站重新设计，分为关于我们、公司业务、最新消息和联系我们，方便您了解公司与两项业务。',
-      '代购与转运请使用 JapanHub，就医咨询请使用 MEDIJAPAN，两个网站的入口都在“公司业务”中。',
+      '商店、代购与集运请使用 JapanHub，就医与医美咨询请使用 MEDIJAPAN，两个网站的入口都在“公司业务”中。',
     ],
     link: ['/business', '查看公司业务'],
   },
@@ -15,7 +15,7 @@ export const news = [
     slug: 'japanhub-renewal', date: '2026.12.28', tag: '服务', image: 'skin2.webp',
     title: 'JapanHub 新版上线',
     body: [
-      '委托代购与合箱转运，现在可以在同一个网站里办理。自营商店的商品即将上架。',
+      '自营商店、委托代购与集运服务，现在可以在同一个网站里办理。',
       '报价、付款、入库照片和物流单号，用手机就能查看。',
     ],
     link: [sites.japanhub, '进入 JapanHub'],
