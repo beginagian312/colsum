@@ -270,3 +270,4 @@ footer>.ft{grid-template-columns:1fr 1fr;gap:32px 20px;padding-block:44px}}
 @media(max-width:360px){#ait::placeholder{font-size:14px}.hu span{display:none}}
 @media(max-height:600px){.ah{height:72px}.hi{display:none}}
 @media(prefers-reduced-motion:reduce){#aip{animation:none}}
+#ai.open{z-index:100}
