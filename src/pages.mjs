@@ -81,7 +81,7 @@ const medFaq = [
   ['首次咨询需要准备什么？', '请说明想做的检查，或目前的病情。如有病历、检查报告和用药清单，请一并提供。'],
   ['不会日语可以吗？', '可以。咨询使用中文。医院内的翻译安排因医院而异，请在申请时确认。'],
 ];
-const ask = (cls, en, zh, to, list) => `<div class="${cls}"><h3><span lang="en">${en}</span><small>${zh}</small></h3>${list.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}<a class="mo" href="${to}">查看更多问题</a></div>`;
+const ask = (cls, en, zh, to, list) => `<div class="${cls}"><h3><span lang="en">${en}</span><small>${zh}</small></h3>${list.map(([q, a]) => `<div class="q1"><h4>${q}</h4><p>${a}</p></div>`).join('')}<a class="mo" href="${to}">查看更多问题</a></div>`;
 // 办理流程：两项业务各一条
 const line = (cls, en, zh, to, list) => `<div class="fr ${cls}"><div class="fh"><h3 lang="en">${en}</h3><p>${zh}</p><a class="btn" href="${to}">查看详情</a></div><ol>${list.map(([i, h, p], n) => `<li><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true">${ico[i]}</svg></span><span class="en">STEP 0${n + 1}</span><h4>${h}</h4><p>${p}</p></li>`).join('')}</ol></div>`;
 // 两项业务各做什么，公司业务页和详情页共用
