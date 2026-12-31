@@ -27,6 +27,9 @@ if (box) {
   };
   form.addEventListener('submit', (e) => { e.preventDefault(); ask(); });
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); ask(); } });
+  // 手机：往下滑时按钮藏起来，往上滑就出来，不挡内容（电脑上不藏，见 style.css）
+  let last = scrollY;
+  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - last) < 12) return; box.classList.toggle('away', y > last && y > 200); last = y; }, { passive: true });
   fetch('/api/chat').then((r) => r.json()).then((s) => {
     if (!s.on) return;
     try { talk = JSON.parse(sessionStorage.getItem(KEY)) || []; talk.forEach((m) => add(m.role, m.content)); } catch { talk = []; }

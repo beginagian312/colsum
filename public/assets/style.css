@@ -267,3 +267,4 @@ footer>.ft{grid-template-columns:1fr 1fr;gap:32px 20px;padding-block:44px}}
 .qc h3{background:var(--b);color:#fff;border:0;padding:20px 26px}.q1{padding:28px 26px 26px;border-bottom:1px solid var(--line)}.qc h4{font-size:clamp(17px,1vw,19px);font-weight:700;line-height:1.7;margin:0 0 8px}.q1 p{font-size:16px;line-height:1.95;margin:0}
 @media(max-width:760px){.qc h3{padding:16px 18px}.q1{padding:22px 18px}.q1 p{font-size:15px}}
 @media(min-width:761px){.qc{position:relative;column-gap:clamp(64px,7vw,130px)}.qc::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#b9bcbf}}
+@media(max-width:760px){#aib{transition:transform .35s var(--ease),visibility .35s}.away #aib:not(:focus-visible){transform:translateY(90px);visibility:hidden}}
