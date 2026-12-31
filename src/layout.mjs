@@ -1,4 +1,4 @@
-import { company, contactForm, sites } from './config.mjs';
+import { company, contactForm, photos, sites } from './config.mjs';
 import { hubFaq, medFaq } from './facts.mjs';
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -44,13 +44,17 @@ export const footer = () => `<footer><div class="ft"><div class="fi">${logo}<dl>
 <div class="end"><p><a href="/privacy">隐私政策</a><span>网站图片为示意图，并非本公司实景。</span></p><p>© 2026 colsum株式会社</p></div></footer>`;
 
 // AI 咨询。平时藏着，Vercel 里填好 GROQ_API_KEY 才出现。现成的问题直接显示写好的答案，不用 AI。
-const asks = (list) => list.map(([q, a]) => `<li><button type="button" data-a="${a}">${q}</button></li>`).join('');
-export const chat = () => `<div id="ai" hidden data-ph="输入您的问题" data-wait="正在回答" data-fail="现在无法回答，请稍后再试，或直接联系我们。" data-busy="提问太频繁了，请过几分钟再试，或直接联系我们。" data-open="打开 AI 咨询" data-close="关闭 AI 咨询" data-go="微信咨询">
+const asks = (list, ul) => list.map(([q, a]) => `<li><button type="button" data-a="${a}" data-in="${ul}">${q}</button></li>`).join('');
+export const chat = () => `<div id="ai" hidden data-ph="输入您的问题" data-wait="正在查阅公司资料" data-fail="现在无法回答，请稍后再试，或直接联系我们。" data-busy="提问太频繁了，请过几分钟再试，或直接联系我们。" data-open="打开 AI 咨询" data-close="关闭 AI 咨询" data-faq="公司解答" data-gen="AI 回答" data-page="相关页面" data-more="您可能还想了解">
 <section id="aip" role="dialog" aria-label="AI 咨询" hidden>
-<div class="ah">${img('sea.webp')}<div class="atop">${MARK}<b>AI 咨询</b><button type="button" id="air" hidden>重新开始</button><button type="button" id="aix" aria-label="关闭 AI 咨询"></button></div><p class="hi">您好，<span class="nb">想了解什么？</span></p></div>
-<div class="al" id="ail" role="log" aria-live="polite" tabindex="0"><div class="as">
+<div class="ah">${img('sea.webp')}<div class="atop"><button type="button" id="abk" aria-label="返回问题列表" hidden></button>${MARK}<b><span class="en" lang="en">colsum</span><small>AI 咨询</small></b><button type="button" id="aix" aria-label="关闭 AI 咨询"></button></div><div class="hi"><p>您好，<span class="nb">想了解什么？</span></p></div></div>
+<div class="al as" id="aho"><button type="button" id="art" hidden>继续刚才的对话</button>
 <div class="tabs" role="tablist" aria-label="选择业务"><button type="button" role="tab" id="at1" class="c-hub" aria-controls="ap1" aria-selected="true"><b lang="en">JapanHub</b><span>购买与寄送</span></button><button type="button" role="tab" id="at2" class="c-med" aria-controls="ap2" aria-selected="false" tabindex="-1"><b lang="en">MEDIJAPAN</b><span>咨询与就诊</span></button></div>
-<ul class="aq c-hub" role="tabpanel" id="ap1" aria-labelledby="at1">${asks(hubFaq)}</ul><ul class="aq c-med" role="tabpanel" id="ap2" aria-labelledby="at2" hidden>${asks(medFaq)}</ul></div></div>
+<ul class="aq c-hub" role="tabpanel" id="ap1" aria-labelledby="at1">${asks(hubFaq, 'ap1')}</ul><ul class="aq c-med" role="tabpanel" id="ap2" aria-labelledby="at2" hidden>${asks(medFaq, 'ap2')}</ul></div>
+<div class="al" id="ail" role="log" aria-live="polite" tabindex="0" hidden></div>
 <form id="aif"><textarea id="ait" rows="1" maxlength="300" aria-label="输入您的问题"></textarea><button type="submit" aria-label="发送"></button></form>
-<div class="an"><p>回答由 AI 生成，仅供参考。请勿输入证件号码或病历。</p><p class="hu"><span>人工服务</span><a href="/contact">微信咨询</a><a href="tel:${company.phone.replaceAll('-', '')}">${company.phone}</a></p></div></section>
+<p class="an">AI 的回答仅供参考，请勿输入证件号码或病历。<a href="/privacy">隐私政策</a></p>
+<div class="hu"><p><b>人工服务</b><span>${company.hours}</span></p><a href="/contact">微信咨询</a><a href="tel:${company.phone.replaceAll('-', '')}">电话咨询</a></div></section>
+<template id="apr"><div class="ai-pr">${photos.wechat ? `<img src="/assets/img/${photos.wechat}" alt="微信二维码" width="96" height="96">` : ''}<div><b>由专人为您确认</b><p class="ai-pc">微信扫码咨询，或致电 <span class="nb">${company.phone}</span></p><p class="ai-ph">加微信咨询，或致电 <span class="nb">${company.phone}</span></p><a href="/contact">联系我们</a></div></div></template>
+<template id="apg"><a class="c-hub" href="/business/japanhub">JapanHub 收费与流程</a><a class="c-med" href="/business/medijapan">MEDIJAPAN 项目与流程</a></template>
 <button type="button" id="aib" aria-expanded="false" aria-controls="aip" aria-label="打开 AI 咨询">${MARK}<span><b>AI 咨询</b><small>中文、日文，随时可问</small></span></button></div>`;
