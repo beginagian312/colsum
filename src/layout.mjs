@@ -43,10 +43,14 @@ const col = (h, list) => `<div class="fc"><b>${h}</b>${list.map(([t, to]) => `<a
 export const footer = () => `<footer><div class="ft"><div class="fi">${logo}<dl>${company.address ? `<div><dt>地址</dt><dd>${esc(company.address)}</dd></div>` : ''}<div><dt>电话</dt><dd>${company.phone}</dd></div><div><dt>邮箱</dt><dd>${company.email}</dd></div></dl></div>${col('JapanHub', ['自营商店', '委托代购', '集运服务'].map((t) => [t, '/business/japanhub']))}${col('MEDIJAPAN', ['精密体检', '癌症筛查', '第二诊疗', '医疗美容'].map((t) => [t, '/business/medijapan']))}${col('公司信息', [['关于我们', '/about'], ['公司业务', '/business'], ['最新消息', '/news'], ['联系我们', '/contact']])}</div>
 <div class="end"><p><a href="/privacy">隐私政策</a><span>网站图片为示意图，并非本公司实景。</span></p><p>© 2026 colsum株式会社</p></div></footer>`;
 
-// AI 问答。平时藏着，Vercel 里填好 GROQ_API_KEY 才出现。现成的问题直接显示写好的答案，不用 AI。
-export const chat = () => `<div id="ai" hidden data-ph="输入您的问题" data-wait="正在回答" data-fail="现在无法回答，请稍后再试，或直接联系我们。" data-busy="提问太频繁了，请过几分钟再试，或直接联系我们。" data-open="打开 AI 问答" data-close="关闭 AI 问答">
-<section id="aip" role="dialog" aria-label="AI 问答" hidden><div class="ah"><b>AI 问答</b><button type="button" id="aix" aria-label="关闭 AI 问答"></button></div>
-<div class="al" id="ail" role="log" aria-live="polite" tabindex="0"><p class="am">您好，我是 AI 助手，可以回答 JapanHub 和 MEDIJAPAN 的常见问题。请不要输入姓名、证件号码或病历。</p><div class="aq">${[[hubFaq[0], 'c-hub'], [hubFaq[1], 'c-hub'], [medFaq[0], 'c-med'], [medFaq[3], 'c-med']].map(([[q, a], c]) => `<button type="button" class="${c}" data-a="${a}">${q}</button>`).join('')}</div></div>
-<form id="aif"><textarea id="ait" rows="1" maxlength="300" aria-label="输入您的问题"></textarea><button type="submit">发送</button></form>
-<p class="an"><span>AI 可能答错，请以我们的回复为准。</span><a href="/contact">联系我们</a></p></section>
-<button type="button" id="aib" aria-expanded="false" aria-controls="aip" aria-label="打开 AI 问答"><span>AI 问答</span></button></div>`;
+// AI 咨询。平时藏着，Vercel 里填好 GROQ_API_KEY 才出现。现成的问题直接显示写好的答案，不用 AI。
+const asks = (list) => list.map(([q, a]) => `<li><button type="button" data-a="${a}">${q}</button></li>`).join('');
+export const chat = () => `<div id="ai" hidden data-ph="输入您的问题" data-wait="正在回答" data-fail="现在无法回答，请稍后再试，或直接联系我们。" data-busy="提问太频繁了，请过几分钟再试，或直接联系我们。" data-open="打开 AI 咨询" data-close="关闭 AI 咨询" data-go="微信咨询">
+<section id="aip" role="dialog" aria-label="AI 咨询" hidden>
+<div class="ah">${img('sea.webp')}<div class="atop">${MARK}<b>AI 咨询</b><button type="button" id="air" hidden>重新开始</button><button type="button" id="aix" aria-label="关闭 AI 咨询"></button></div><p class="hi">您好，<span class="nb">想了解什么？</span></p></div>
+<div class="al" id="ail" role="log" aria-live="polite" tabindex="0"><div class="as">
+<div class="tabs" role="tablist" aria-label="选择业务"><button type="button" role="tab" id="at1" class="c-hub" aria-controls="ap1" aria-selected="true"><b lang="en">JapanHub</b><span>购买与寄送</span></button><button type="button" role="tab" id="at2" class="c-med" aria-controls="ap2" aria-selected="false" tabindex="-1"><b lang="en">MEDIJAPAN</b><span>咨询与就诊</span></button></div>
+<ul class="aq c-hub" role="tabpanel" id="ap1" aria-labelledby="at1">${asks(hubFaq)}</ul><ul class="aq c-med" role="tabpanel" id="ap2" aria-labelledby="at2" hidden>${asks(medFaq)}</ul></div></div>
+<form id="aif"><textarea id="ait" rows="1" maxlength="300" aria-label="输入您的问题"></textarea><button type="submit" aria-label="发送"></button></form>
+<div class="an"><p>回答由 AI 生成，仅供参考。请勿输入证件号码或病历。</p><p class="hu"><span>人工服务</span><a href="/contact">微信咨询</a><a href="tel:${company.phone.replaceAll('-', '')}">${company.phone}</a></p></div></section>
+<button type="button" id="aib" aria-expanded="false" aria-controls="aip" aria-label="打开 AI 咨询">${MARK}<span><b>AI 咨询</b><small>中文、日文，随时可问</small></span></button></div>`;
