@@ -1,0 +1,35 @@
+// AI 问答：右下角按钮。回答来自 /api/chat；现成的问题直接显示写好的答案。
+const box = document.getElementById('ai');
+if (box) {
+  const el = (i) => document.getElementById(i), d = box.dataset, KEY = 'colsum-ai-' + document.documentElement.lang;
+  const panel = el('aip'), btn = el('aib'), log = el('ail'), form = el('aif'), input = el('ait'), send = form.querySelector('button');
+  let talk = [], busy = false;
+  const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(talk)); } catch { /* 不能保存也照常使用 */ } };
+  const add = (who, text) => { const p = document.createElement('p'); p.className = who === 'user' ? 'au' : 'am'; p.textContent = text; log.append(p); log.scrollTop = who === 'user' ? log.scrollHeight : p.offsetTop - 90; return p; };
+  const say = (role, content) => { talk.push({ role, content }); talk = talk.slice(-20); keep(); return add(role, content); };
+  const show = (o) => { panel.hidden = !o; box.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? d.close : d.open); if (o) { log.scrollTop = log.scrollHeight * (talk.length > 0); if (matchMedia('(min-width:761px)').matches) input.focus(); } };
+  input.placeholder = d.ph;
+  btn.onclick = () => show(panel.hidden);
+  el('aix').onclick = () => { show(false); btn.focus(); };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { show(false); btn.focus(); } });
+  log.addEventListener('click', (e) => { const b = e.target.closest('.aq button'); if (b && !busy) { say('user', b.textContent); say('assistant', b.dataset.a); } });
+  const ask = async () => {
+    const q = input.value.trim(); if (!q || busy) return;
+    busy = true; send.disabled = true; input.value = ''; say('user', q);
+    const wait = add('assistant', d.wait); wait.classList.add('aw');
+    let text = '', status = 0;
+    try {
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: talk.slice(-7) }) });
+      status = r.status; text = (await r.json()).reply || '';
+    } catch { /* 断网，按没有回答处理 */ }
+    wait.remove(); busy = false; send.disabled = false;
+    if (text) say('assistant', text); else { talk.pop(); keep(); input.value ||= q; add('assistant', status === 429 ? d.busy : d.fail); }
+  };
+  form.addEventListener('submit', (e) => { e.preventDefault(); ask(); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); ask(); } });
+  fetch('/api/chat').then((r) => r.json()).then((s) => {
+    if (!s.on) return;
+    try { talk = JSON.parse(sessionStorage.getItem(KEY)) || []; talk.forEach((m) => add(m.role, m.content)); } catch { talk = []; }
+    box.hidden = false;
+  }).catch(() => {});
+}

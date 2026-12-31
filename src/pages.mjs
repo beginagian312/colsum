@@ -1,4 +1,5 @@
 import { company, contactForm, photos } from './config.mjs';
+import { fees, hubFaq, hubList, medFaq, medList } from './facts.mjs';
 import { news } from './news.mjs';
 import { J, M, MARK, contactBand, esc, head, img, titleBar } from './layout.mjs';
 
@@ -69,24 +70,10 @@ const ico = {
   go: '<path d="M32 7l23 12v26L32 57 9 45V19zM9 19l23 12 23-12M32 31v26M20 13l23 12"/>',
 };
 // 常见问题：详情页用全部，公司业务页各挑三条
-const hubFaq = [
-  ['商品没有买到，费用怎么处理？', '商品价、手续费和日本国内运费，全部退回您的 JapanHub 钱包。'],
-  ['付款之后还能取消吗？', '付款后 15 分钟内，可以在订单中自行取消，全额退款。超过 15 分钟，请联系客服。'],
-  ['付款后商家涨价怎么办？', '我们先不购买，会询问您补差价还是全额退款，由您决定后再办理。'],
-  ['自己在日本网站买的商品，能代为寄送吗？', '可以。寄到我们的日本仓库，收件人写上您的会员编号；入库后，在网站上选择要寄出的商品。'],
-];
-const medFaq = [
-  ['你们是医院吗？', '不是。我们负责说明项目、整理资料和各医院的条件，诊断和治疗都由医院的医生进行。'],
-  ['日本的医院都可以预约吗？', '不是。有些医院不接待海外患者，有些只接受日本政府登记机构的申请。我们会说明各医院公布的条件和申请渠道。'],
-  ['首次咨询需要准备什么？', '请说明想做的检查，或目前的病情。如有病历、检查报告和用药清单，请一并提供。'],
-  ['不会日语可以吗？', '可以。咨询使用中文。医院内的翻译安排因医院而异，请在申请时确认。'],
-];
 const ask = (cls, en, zh, to, list) => `<div class="${cls}"><h3><span lang="en">${en}</span><small>${zh}</small></h3>${list.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}<a class="mo" href="${to}">查看更多问题</a></div>`;
 // 办理流程：两项业务各一条
 const line = (cls, en, zh, to, list) => `<div class="fr ${cls}"><div class="fh"><h3 lang="en">${en}</h3><p>${zh}</p><a class="btn" href="${to}">查看详情</a></div><ol>${list.map(([i, h, p], n) => `<li><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true">${ico[i]}</svg></span><span class="en">STEP 0${n + 1}</span><h4>${h}</h4><p>${p}</p></li>`).join('')}</ol></div>`;
 // 两项业务各做什么，公司业务页和详情页共用
-const hubList = [['自营商店', '精选日本商品，直接下单，免收手续费。'], ['委托代购', '发来链接、图片或型号，由我们报价并购买。'], ['集运服务', '自己买的商品寄到日本仓库，合为一箱，寄回中国。']];
-const medList = [['精密体检', '按照年龄与关注部位，选择合适的检查项目。'], ['癌症筛查', '结合家族病史与身体状况，了解可行的检查。'], ['第二诊疗', '已有诊断结果，请日本专科医生审阅资料，再听一份意见。'], ['医疗美容', '先了解项目、风险与费用，再去面诊，由医生判断是否适合。']];
 const svc = (n, cls, en, zh, f, list, to, out, label) => `<article class="svc ${cls}"><div class="sp" data-in>${cur(f, '')}<b class="en" aria-hidden="true">${en}</b></div><div class="sc"><h3><span class="en">0${n}</span><span><span lang="en">${en}</span><small>${zh}</small></span></h3><ul class="kv">${list.map(([k, v]) => `<li><b>${k}</b><span>${v}</span></li>`).join('')}</ul><p class="bts"><a class="btn" href="${to}">查看详情</a><a class="btn fill" href="${out}">${label}</a></p></div></article>`;
 
 export const business = () => `${titleBar('BUSINESS', '公司业务')}
@@ -103,7 +90,7 @@ export const japanhub = () => `${titleBar('JapanHub', '日本商店、代购与�
 <section class="hub in">${head('SERVICE', '三项服务')}<ul class="cards wrap">${['skin2.webp', 'pot2.webp', 'ware2.webp'].map((f, i) => [f, ...hubList[i]]).map(([f, h, p]) => `<li><figure>${img(f)}</figure><div class="x"><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ul>
 <div class="calc wrap"><p><b>运费试算</b><span>寄回中国要多少钱，填上重量就能算出来。</span></p><a class="btn" href="${J}/zh-CN/freight">试算运费</a></div>
 <div class="track" id="track"><div class="stage wrap"><div class="dev"><div class="phone" id="phone"><div class="screen" id="screen"><img src="/assets/img/app-home.webp" width="479" height="992" alt="JapanHub 首页画面"><img src="/assets/img/app-freight.webp" width="479" height="992" alt="JapanHub 运费试算画面"><span class="lens" id="lens"></span></div></div></div><div>${steps([['提出需求', '发来链接、图片或型号，询价免费。'], ['确认报价', '商品价、手续费与日本国内运费一并列明，确认后付款。'], ['入库保管', '商品抵达日本仓库，可拍照查看，也可等候凑齐合箱。'], ['寄往中国', '国际运费按打包后的重量计算，付清后寄出。']])}</div></div></div></section>
-<section class="fees wrap">${head('PRICE', '主要收费')}<dl>${[['代购手续费', '商品价 5%', ['每件最低 500 日元', '最高 1,000 日元']], ['日本仓库存放', '免费 30 天起', ['会员等级越高', '免费期越长']], ['付款后取消', '15 分钟内', ['可在订单中自行取消', '全额退款']], ['未能购得', '全额退回', ['含商品价、手续费', '与日本国内运费']]].map(([a, b, c]) => `<div><dt>${a}</dt><dd class="n">${b}</dd><dd>${nb(...c)}</dd></div>`).join('')}</dl><a class="btn" href="${J}/zh-CN/fees">查看全部收费</a></section>
+<section class="fees wrap">${head('PRICE', '主要收费')}<dl>${fees.map(([a, b, c]) => `<div><dt>${a}</dt><dd class="n">${b}</dd><dd>${nb(...c)}</dd></div>`).join('')}</dl><a class="btn" href="${J}/zh-CN/fees">查看全部收费</a></section>
 ${faq('c-hub gr', hubFaq)}
 <section class="cta c-hub"><h2 class="zh">从一个链接开始</h2><p>看中的商品，把链接或图片发给我们，询价免费。</p><a class="btn" href="${J}">进入 JapanHub</a>${toolsHub}</section>
 ${contactBand()}`;
@@ -152,6 +139,7 @@ export const privacy = () => `${titleBar('PRIVACY', '隐私政策')}
   ['收集的信息', '您联系我们时提供的称呼、联系方式和咨询内容。'],
   ['使用目的', '只用于回复您的咨询，以及办理您委托的事项。'],
   ['处理留言的服务', '留言通过网站托管服务和邮件发送服务送达我们的邮箱，这些服务的服务器可能位于日本以外。'],
+  ['AI 问答', '您在 AI 问答里输入的内容，会发送给美国的 AI 服务商 Groq，用来生成回答；排查故障或滥用时，该公司可能最长保存 30 天。本公司不保存对话内容，对话只留在您当前打开的浏览器窗口里。请不要输入姓名、证件号码、银行卡号、密码和病历。'],
   ['向第三方提供', '未经您同意，不会提供给第三方，法律要求的情况除外。涉及就医时，需要把资料交给医院之前，会先征得您的同意。'],
   ['请不要填写的内容', '首次留言时，请不要填写身份证号、银行卡号和密码。病历等详细资料，请等我们回复后，再按说明提供。'],
   ['查看、更正与删除', '如需查看、更正或删除您的信息，请发邮件或打电话联系我们，确认是本人后办理。'],

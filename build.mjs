@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { origin, preview } from './src/config.mjs';
-import { footer, header, langSwitch } from './src/layout.mjs';
+import { chat, footer, header, langSwitch } from './src/layout.mjs';
 import { news } from './src/news.mjs';
 import * as P from './src/pages.mjs';
 import { toJa } from './src/ja.mjs';
@@ -10,7 +10,7 @@ const PER = 9; // 消息列表每页几条
 const co = 'colsum株式会社';
 // 文件内容变了，网址后面的版本号就变，浏览器不会用到旧文件
 const ver = (f) => `/assets/${f}?v=${createHash('sha1').update(readFileSync(`public/assets/${f}`)).digest('hex').slice(0, 8)}`;
-const file = { boot: ver('boot.js'), css: ver('style.css'), js: ver('site.js') };
+const file = { boot: ver('boot.js'), css: ver('style.css'), js: ver('site.js'), chat: ver('chat.js') };
 const pages = [
   ['/', P.home(), `${co}｜日本代购集运与就医咨询`, 'colsum株式会社在日本经营，用中文服务中国客户：日本商品的销售、代购与集运（JapanHub），日本就医与医美咨询（MEDIJAPAN）。'],
   ['/about', P.about(), `关于我们｜${co}`, 'colsum株式会社的公司理念、代表的话和公司概要。', [[null, '关于我们']]],
@@ -56,7 +56,7 @@ ${url === '/' ? '<link rel="preload" as="image" href="/assets/img/sea-phone.webp
 <link rel="preload" href="/assets/fonts/${ja ? 'ja' : 'zh'}-700.woff2" as="font" type="font/woff2" crossorigin>
 <script src="${file.boot}"></script>
 <link rel="stylesheet" href="${file.css}">
-<script src="${file.js}" defer></script>
+<script src="${file.js}" defer></script>${only ? '' : `\n<script src="${file.chat}" defer></script>`}
 </head>
 <body>
 ${header(url, trail)}
@@ -64,6 +64,7 @@ ${header(url, trail)}
 ${body}
 </main>
 ${footer()}
+${only ? '' : chat()}
 </body>
 </html>
 `;
