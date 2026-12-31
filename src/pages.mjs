@@ -70,7 +70,8 @@ const ico = {
   go: '<path d="M32 7l23 12v26L32 57 9 45V19zM9 19l23 12 23-12M32 31v26M20 13l23 12"/>',
 };
 // 常见问题：详情页用全部，公司业务页各挑三条
-const ask = (cls, en, zh, to, list) => `<div class="${cls}"><h3><span lang="en">${en}</span><small>${zh}</small></h3>${list.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}<a class="mo" href="${to}">查看更多问题</a></div>`;
+
+const ask = (cls, en, zh, to, list) => `<div class="${cls}"><h3><span lang="en">${en}</span><small>${zh}</small></h3>${list.map(([q, a]) => `<div class="q1"><h4>${q}</h4><p>${a}</p></div>`).join('')}<a class="mo" href="${to}">查看更多问题</a></div>`;
 // 办理流程：两项业务各一条
 const line = (cls, en, zh, to, list) => `<div class="fr ${cls}"><div class="fh"><h3 lang="en">${en}</h3><p>${zh}</p><a class="btn" href="${to}">查看详情</a></div><ol>${list.map(([i, h, p], n) => `<li><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true">${ico[i]}</svg></span><span class="en">STEP 0${n + 1}</span><h4>${h}</h4><p>${p}</p></li>`).join('')}</ol></div>`;
 // 两项业务各做什么，公司业务页和详情页共用
