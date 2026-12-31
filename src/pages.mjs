@@ -61,27 +61,25 @@ ${contactBand()}`;
 
 /* ---------- 公司业务 ---------- */
 const ico = {
+  car: '<path d="M5 16h34v28H5zM39 25h11l9 10v9H39z"/><circle cx="17" cy="47" r="5"/><circle cx="48" cy="47" r="5"/>',
+  med: '<path d="M10 57V16h44v41zM4 57h56M32 23v16M24 31h16M26 57V47h12v10M22 16V8h20v8"/>',
   talk: '<path d="M8 10h30v22H22l-9 8v-8H8z"/><path d="M44 20h12v22h-5v7l-8-7H28v-4M15 18h16M15 24h10"/>',
   doc: '<path d="M16 6h24l10 10v42H16zM40 6v10h10M23 26h20M23 34h20M23 42h12"/>',
   ok: '<circle cx="32" cy="32" r="24"/><path d="M21 33l8 8 15-17"/>',
   go: '<path d="M32 7l23 12v26L32 57 9 45V19zM9 19l23 12 23-12M32 31v26M20 13l23 12"/>',
 };
-const flow = [
-  ['talk', '咨询', '通过微信、电话或邮件，说明您的需要。'],
-  ['doc', '说明', '告知能否办理，以及价格与做法。'],
-  ['ok', '确认', '您确认之后，我们才着手。在此之前不会开始办理。'],
-  ['go', '办理', '商品由我们下单、收货与寄送；就医由我们说明条件、整理资料。'],
-];
+// 办理流程：两项业务各一条
+const line = (cls, en, zh, to, list) => `<div class="fr ${cls}"><div class="fh"><h3 lang="en">${en}</h3><p>${zh}</p><a class="btn" href="${to}">查看详情</a></div><ol>${list.map(([i, h, p], n) => `<li><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true">${ico[i]}</svg></span><span class="en">STEP 0${n + 1}</span><h4>${h}</h4><p>${p}</p></li>`).join('')}</ol></div>`;
 // 两项业务各做什么，公司业务页和详情页共用
 const hubList = [['自营商店', '精选日本商品，直接下单，免收手续费。'], ['委托代购', '发来链接、图片或型号，由我们报价并购买。'], ['集运服务', '自己买的商品寄到日本仓库，合为一箱，寄回中国。']];
 const medList = [['精密体检', '按照年龄与关注部位，选择合适的检查项目。'], ['癌症筛查', '结合家族病史与身体状况，了解可行的检查。'], ['第二诊疗', '已有诊断结果，请日本专科医生审阅资料，再听一份意见。'], ['医疗美容', '先了解项目、风险与费用，再去面诊，由医生判断是否适合。']];
 const svc = (n, cls, en, zh, f, list, to, out, label) => `<article class="svc ${cls}"><div class="sp" data-in>${cur(f, '')}<b class="en" aria-hidden="true">${en}</b></div><div class="sc"><h3><span class="en">0${n}</span><span><span lang="en">${en}</span><small>${zh}</small></span></h3><ul class="kv">${list.map(([k, v]) => `<li><b>${k}</b><span>${v}</span></li>`).join('')}</ul><p class="bts"><a class="btn" href="${to}">查看详情</a><a class="btn fill" href="${out}">${label}</a></p></div></article>`;
 
 export const business = () => `${titleBar('BUSINESS', '公司业务')}
-<section class="lead wrap"><h2 class="zh">两项业务，同一种做法</h2><p>JapanHub 让日本的商品安心抵达中国，<br class="pc">MEDIJAPAN 协助您了解日本就医。</p><p>先说明，再确认，然后办理。两项业务都遵循同样的步骤。</p></section>
+<section class="lead wrap"><h2 class="zh">两项业务，同一种做法</h2><p>JapanHub 让日本的商品安心抵达中国，<br class="pc">MEDIJAPAN 协助您了解日本就医。</p><p>先说明，再确认，然后办理。两项业务都是同样的原则。</p></section>
 ${svc(1, 'c-hub', 'JapanHub', '日本商店、代购与集运', 'parcel2.webp', hubList, '/business/japanhub', J, '进入 JapanHub')}
 ${svc(2, 'c-med', 'MEDIJAPAN', '日本就医与医美咨询', 'desk.webp', medList, '/business/medijapan', M, '进入 MEDIJAPAN')}
-<section class="flow">${head('FLOW', '办理流程')}<ol class="wrap">${flow.map(([i, h, p], n) => `<li><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true">${ico[i]}</svg></span><div><span class="en">STEP 0${n + 1}</span><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol></section>
+<section class="fl">${head('FLOW', '办理流程')}${line('c-hub', 'JapanHub', '购买与寄送', '/business/japanhub', [['talk', '提出需求', '发来链接、图片或型号，询价免费。'], ['doc', '确认报价', '商品价、手续费与日本国内运费一并列明，确认后付款。'], ['go', '入库保管', '商品抵达日本仓库，可拍照查看，也可等候凑齐合箱。'], ['car', '寄往中国', '国际运费按打包后的重量计算，付清后寄出。']])}${line('c-med', 'MEDIJAPAN', '咨询与就诊', '/business/medijapan', [['talk', '说明情况', '想做的检查，或目前的病情；已有报告，一并发来。'], ['doc', '方案费用', '整理可选的医院、流程与预计费用，供您比较。'], ['ok', '正式申请', '向医院或日本政府登记的机构提出申请，由他们答复能否接待。'], ['med', '来日就诊', '带上整理好的资料与问题清单，由医院的医生诊察。']])}</section>
 ${contactBand()}`;
 
 /* ---------- JapanHub ---------- */
