@@ -7,8 +7,8 @@ export const M = sites.medical;
 export const img = (f, alt = '', cls = '') => `<img src="/assets/img/${f}" alt="${alt}"${cls ? ` class="${cls}"` : ''} loading="lazy">`;
 export const value = (v) => (v ? esc(v) : '<em>待补</em>');
 
-export const MARK = '<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M2 48a48 48 0 0 1 96 0H72a22 22 0 0 0-44 0z"/><path d="M2.3 54h26.4a22 22 0 0 0 1.5 5.5H3.5a48 48 0 0 1-1.2-5.5zM97.7 54H71.3a22 22 0 0 1-1.5 5.5h26.7a48 48 0 0 0 1.2-5.5zM5.4 66h28.2a22 22 0 0 0 6.4 6.5H8.7a48 48 0 0 1-3.3-6.5zM94.6 66H66.4a22 22 0 0 1-6.4 6.5h31.3a48 48 0 0 0 3.3-6.5zM13.6 80h72.8a48 48 0 0 1-8.4 7.5H22a48 48 0 0 1-8.4-7.5z"/></svg>';
-const logo = `<a class="logo" href="/" aria-label="colsum株式会社 首页">${MARK}<b class="en">colsum</b><small>株式会社</small></a>`;
+export const MARK = '<svg class="mark" viewBox="0 0 240 240" aria-hidden="true"><path d="M108.2 0.4C107.8 0.6 104.8 1.2 101.6 1.6C52.3 8.8 11.3 48.1 2.2 97C1.6 100.1 0.9 103.8 0.6 105.2C-0.2 108.8-0.2 131.7 0.6 134.4C0.9 135.4 1.3 137.7 1.6 139.4C7.2 177.3 37 216.2 67.4 225.4C86.3 231.1 106.6 227 121.8 214.5C125.8 211.2 125.7 211.1 116.2 210.6C38.4 206.2 1.2 117.1 52.7 58.7C61.1 49.2 62 49.3 62 60.2C62 88 73.4 104.4 110.6 130.4C129.3 143.4 135.4 148.7 141.4 156.6C161.8 183.6 148.1 221.2 112.6 235.6C104.9 238.8 107.2 240.1 120.2 239.9C208.8 238.3 266.1 146 227.2 67.4C202.6 17.6 157-1.8 121.7 22.4C113 28.3 113.2 29 124 29.4C202.8 32.6 239.6 129.7 182.9 184.9C177.7 190 177.8 190.2 177.6 179.4C176.8 151.6 165.6 134.6 132.9 112C111.9 97.6 104 91 98 83C77.1 55.2 92 17.6 129.5 3.1C131.2 2.4 131.7 1.5 130.7 0.5C130.2-0.1 109.5-0.2 108.2 0.4Z"/></svg>';
+const logo = `<a class="logo" href="/" aria-label="colsum株式会社 首页">${MARK}<b class="en">COLSUM</b><small>株式会社</small></a>`;
 
 // 栏目大标题：英文大字，中文小字
 export const head = (en, zh) => `<div class="tt"><h2 lang="en">${en}</h2><p>${zh}</p></div>`;
@@ -47,7 +47,7 @@ export const footer = () => `<footer><div class="ft"><div class="fi">${logo}<dl>
 const asks = (list, ul) => list.map(([q, a]) => `<li><button type="button" data-a="${a}" data-in="${ul}">${q}</button></li>`).join('');
 export const chat = () => `<div id="ai" hidden data-ph="输入您的问题" data-wait="正在查阅公司资料" data-fail="现在无法回答，请稍后再试，或直接联系我们。" data-busy="提问太频繁了，请过几分钟再试，或直接联系我们。" data-open="打开 AI 咨询" data-close="关闭 AI 咨询" data-faq="公司解答" data-gen="AI 回答" data-page="相关页面" data-more="您可能还想了解">
 <section id="aip" role="dialog" aria-label="AI 咨询" hidden>
-<div class="ah">${img('sea.webp')}<div class="atop"><button type="button" id="abk" aria-label="返回问题列表" hidden></button>${MARK}<b><span class="en" lang="en">colsum</span><small>AI 咨询</small></b><button type="button" id="aix" aria-label="关闭 AI 咨询"></button></div><div class="hi"><p>您好，<span class="nb">想了解什么？</span></p></div></div>
+<div class="ah">${img('sea.webp')}<div class="atop"><button type="button" id="abk" aria-label="返回问题列表" hidden></button>${MARK}<b><span class="en" lang="en">COLSUM</span><small>AI 咨询</small></b><button type="button" id="aix" aria-label="关闭 AI 咨询"></button></div><div class="hi"><p>您好，<span class="nb">想了解什么？</span></p></div></div>
 <div class="al as" id="aho"><button type="button" id="art" hidden>继续刚才的对话</button>
 <div class="tabs" role="tablist" aria-label="选择业务"><button type="button" role="tab" id="at1" class="c-hub" aria-controls="ap1" aria-selected="true"><b lang="en">JapanHub</b><span>购买与寄送</span></button><button type="button" role="tab" id="at2" class="c-med" aria-controls="ap2" aria-selected="false" tabindex="-1"><b lang="en">MEDIJAPAN</b><span>咨询与就诊</span></button></div>
 <ul class="aq c-hub" role="tabpanel" id="ap1" aria-labelledby="at1">${asks(hubFaq, 'ap1')}</ul><ul class="aq c-med" role="tabpanel" id="ap2" aria-labelledby="at2" hidden>${asks(medFaq, 'ap2')}</ul></div>

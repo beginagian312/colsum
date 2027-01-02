@@ -52,6 +52,7 @@ ${preview || only ? '<meta name="robots" content="noindex, nofollow">' : `<link 
 <meta property="og:image" content="${origin}/assets/img/${ja ? 'og-ja' : 'og'}.jpg">
 <meta name="theme-color" content="#f4f4f4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${url === '/' ? '<link rel="preload" as="image" href="/assets/img/sea-phone.webp" media="(max-width:760px)">\n<link rel="preload" as="image" href="/assets/img/sea.webp" media="(min-width:761px)">\n' : ''}<link rel="preload" href="/assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/${ja ? 'ja' : 'zh'}-700.woff2" as="font" type="font/woff2" crossorigin>
 <script src="${file.boot}"></script>
